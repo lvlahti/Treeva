@@ -1,19 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="27" fill="#101c25"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Treeva icon">
   <g fill="none" stroke="#f5f3ed" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M64 43v16M26 59h76M26 59v12M64 59v12M102 59v12"/>
+    <path d="M64 51v15M24 66h80M24 66v13M64 66v13M104 66v13"/>
   </g>
-  <path d="M44 12h16l8 8h26a8 8 0 0 1 8 8v17a8 8 0 0 1-8 8H44a8 8 0 0 1-8-8V20a8 8 0 0 1 8-8Z" fill="#087b78"/>
-  <path d="M36 34a8 8 0 0 1 8-8h50a8 8 0 0 1 8 8v11a8 8 0 0 1-8 8H44a8 8 0 0 1-8-8Z" fill="#24b8ae"/>
+  <path d="M43 15h17l8 8h27a7 7 0 0 1 7 7v17a7 7 0 0 1-7 7H43a7 7 0 0 1-7-7V22a7 7 0 0 1 7-7Z" fill="#087b78"/>
+  <path d="M36 37a7 7 0 0 1 7-7h52a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H43a7 7 0 0 1-7-7Z" fill="#24b8ae"/>
   <g fill="#087b78">
-    <path d="M13 73h12l5 5h19a6 6 0 0 1 6 6v15a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6V79a6 6 0 0 1 6-6Z"/>
-    <path d="M53 73h12l5 5h19a6 6 0 0 1 6 6v15a6 6 0 0 1-6 6H53a6 6 0 0 1-6-6V79a6 6 0 0 1 6-6Z"/>
-    <path d="M93 73h12l5 5h11a6 6 0 0 1 6 6v15a6 6 0 0 1-6 6H93a6 6 0 0 1-6-6V79a6 6 0 0 1 6-6Z"/>
+    <path d="M13 79h12l5 5h17a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6V85a6 6 0 0 1 6-6Z"/>
+    <path d="M53 79h12l5 5h17a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6H53a6 6 0 0 1-6-6V85a6 6 0 0 1 6-6Z"/>
+    <path d="M93 79h12l5 5h11a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6H93a6 6 0 0 1-6-6V85a6 6 0 0 1 6-6Z"/>
   </g>
   <g fill="#24b8ae">
-    <path d="M7 86a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v13a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6Z"/>
-    <path d="M47 86a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v13a6 6 0 0 1-6 6H53a6 6 0 0 1-6-6Z"/>
-    <path d="M87 86a6 6 0 0 1 6-6h29a6 6 0 0 1 6 6v13a6 6 0 0 1-6 6H93a6 6 0 0 1-6-6Z"/>
+    <path d="M7 91a6 6 0 0 1 6-6h34a6 6 0 0 1 6 6v15a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6Z"/>
+    <path d="M47 91a6 6 0 0 1 6-6h34a6 6 0 0 1 6 6v15a6 6 0 0 1-6 6H53a6 6 0 0 1-6-6Z"/>
+    <path d="M87 91a6 6 0 0 1 6-6h29a6 6 0 0 1 6 6v15a6 6 0 0 1-6 6H93a6 6 0 0 1-6-6Z"/>
   </g>
 </svg>
