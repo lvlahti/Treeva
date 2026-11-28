@@ -1,0 +1,56 @@
+# Treeva
+
+<p align="center">
+  <img src="assets/treeva-logo.svg" alt="Treeva logo" width="360">
+</p>
+
+<p align="center">
+  A lightweight, bilingual tree-structure builder for organizing folders, files, and hierarchical projects.
+</p>
+
+## Features
+
+- **Two workspace views:** connected tree view and column view.
+- **Tree editing:** create, rename, duplicate, move, reorder, and delete nodes.
+- **Multi-selection and drag & drop:** manage several branches together.
+- **Multiple projects:** keep separate structures in one workspace.
+- **History:** undo and redo changes.
+- **Search and navigation:** search nodes, zoom the workspace, and use the mini-map.
+- **Personalization:** Persian and English interface, RTL/LTR direction, light and dark themes, node icons and colors.
+- **Import and export:** JSON, TXT, XLSX, ZIP, SVG, and PNG, plus print support.
+- **Folder structure import:** import directory and file names from a selected folder.
+
+## Getting started
+
+Treeva is a self-contained HTML application. No build step, package installation, backend, or external JavaScript dependency is required.
+
+1. Download or clone this repository.
+2. Open `index.html` in a modern browser.
+3. Start building your tree.
+
+## Data and privacy
+
+- Project data is saved locally in the browser using local storage.
+- Treeva does not send project data to a server.
+- Folder import reads names and hierarchy only; it does not read or copy file contents.
+- Use the built-in export options to keep a separate backup. Clearing browser site data can remove locally stored projects.
+
+## License
+
+Treeva is distributed under the [MIT License](LICENSE).
+
+---
+
+## فارسی
+
+**Treeva** ابزاری سبک برای ساخت، نمایش و مدیریت ساختارهای درختی پوشه‌ها، فایل‌ها و پروژه‌هاست.
+
+- نمایش ساختار به‌صورت درختی یا ستونی
+- افزودن، ویرایش، تکثیر، جابه‌جایی و حذف گره‌ها
+- انتخاب چندگانه و جابه‌جایی با کشیدن و رها کردن
+- مدیریت چند پروژه، جستجو، بزرگ‌نمایی و نقشه کوچک
+- پشتیبانی از فارسی و انگلیسی، راست‌چین و چپ‌چین، تم روشن و تاریک
+- خروجی JSON، TXT، Excel، ZIP، SVG و PNG و امکان چاپ
+- ورود ساختار پوشه‌ها و فایل‌ها بدون خواندن محتوای فایل‌ها
+
+برای اجرا کافی است فایل `index.html` را در مرورگر باز کنید. برنامه به نصب یا راه‌اندازی سرور نیاز ندارد و اطلاعات پروژه را به‌صورت محلی در مرورگر نگه می‌دارد.

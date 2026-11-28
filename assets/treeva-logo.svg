@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" role="img" aria-labelledby="title desc">
+  <title id="title">Treeva</title>
+  <desc id="desc">A folder hierarchy with the Treeva wordmark.</desc>
+  <g fill="none" stroke="#17252e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M360 170v52M150 222h420M150 222v55M360 222v55M570 222v55"/>
+  </g>
+  <g>
+    <path d="M278 66h62l23 22h92a18 18 0 0 1 18 18v61a18 18 0 0 1-18 18H278a18 18 0 0 1-18-18V84a18 18 0 0 1 18-18Z" fill="#087b78"/>
+    <path d="M260 122a18 18 0 0 1 18-18h195a18 18 0 0 1 18 18v45a18 18 0 0 1-18 18H278a18 18 0 0 1-18-18Z" fill="#24b8ae"/>
+    <g fill="#087b78">
+      <path d="M103 278h43l18 18h82a15 15 0 0 1 15 15v42a15 15 0 0 1-15 15H103a15 15 0 0 1-15-15v-60a15 15 0 0 1 15-15Z"/>
+      <path d="M313 278h43l18 18h82a15 15 0 0 1 15 15v42a15 15 0 0 1-15 15H313a15 15 0 0 1-15-15v-60a15 15 0 0 1 15-15Z"/>
+      <path d="M523 278h43l18 18h82a15 15 0 0 1 15 15v42a15 15 0 0 1-15 15H523a15 15 0 0 1-15-15v-60a15 15 0 0 1 15-15Z"/>
+    </g>
+    <g fill="#24b8ae">
+      <path d="M88 320a15 15 0 0 1 15-15h143a15 15 0 0 1 15 15v33a15 15 0 0 1-15 15H103a15 15 0 0 1-15-15Z"/>
+      <path d="M298 320a15 15 0 0 1 15-15h143a15 15 0 0 1 15 15v33a15 15 0 0 1-15 15H313a15 15 0 0 1-15-15Z"/>
+      <path d="M508 320a15 15 0 0 1 15-15h143a15 15 0 0 1 15 15v33a15 15 0 0 1-15 15H523a15 15 0 0 1-15-15Z"/>
+    </g>
+  </g>
+  <text x="360" y="465" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="92" font-weight="750" letter-spacing="-3">
+    <tspan fill="#17252e">Tree</tspan><tspan fill="#159b95">va</tspan>
+  </text>
+</svg>
