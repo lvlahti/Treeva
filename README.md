@@ -2,9 +2,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/treeva-logo-header.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/treeva-logo-light.png">
-    <img src="assets/treeva-logo-light.png" alt="Treeva logo" width="200">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/treeva-readme-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/treeva-readme-light.svg">
+    <img src="assets/treeva-readme-light.svg" alt="Treeva logo" width="240">
   </picture>
 </p>
 
