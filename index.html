@@ -722,6 +722,7 @@ body.dark{--workspace-dot:rgba(210,220,230,.13)}
  #scroll{background-image:radial-gradient(var(--workspace-dot) .65px,transparent .65px);background-size:16px 16px;background-position:0 0}
  #scroll .tree-canvas,#scroll .column-board,#scroll .folder-column,#scroll .alt-canvas,#scroll .alt-scene{background:transparent}
  #scroll:has(.alt-treemap){background-size:18px 18px}
+ #scroll.free-camera,#scroll.free-camera:has(.alt-treemap){background-size:var(--camera-grid-step,16px) var(--camera-grid-step,16px);background-position:var(--camera-grid-x,0px) var(--camera-grid-y,0px);background-image:radial-gradient(circle at center,var(--workspace-dot) var(--camera-grid-dot,.65px),transparent calc(var(--camera-grid-dot,.65px) + .25px));}
  #scroll .column-item .choose{background:transparent}
 }
 @media print{
@@ -1413,8 +1414,20 @@ function updateCameraControls(){
  if(on){$('zoomReset').textContent=Math.round(camera.scale*1000)/10+'%';$('zoomReset').title=L('تنظیم اندازه متناسب با صفحه','Fit to screen');$('zoomIn').disabled=camera.scale>=CAMERA_MAX;$('zoomOut').disabled=camera.scale<=CAMERA_MIN}
  else{$('zoomReset').textContent=Math.round(zoom*100)+'%';$('zoomReset').title=t('بازگشت به اندازه اصلی');$('zoomIn').disabled=zoom>=1.8;$('zoomOut').disabled=zoom<=minViewZoom()}
 }
+// Grid intersections are anchored to the same world coordinates as the diagram.
+// Use power-of-two subdivisions at extreme zoom to keep the grid legible.
+function cameraGridState(state,mode){
+ const base=mode==='treemap'?18:16;
+ let step=base*state.scale;
+ while(step<8)step*=2;
+ while(step>64)step/=2;
+ const mod=(v,m)=>((v%m)+m)%m;
+ return {step,dot:Math.max(.4,Math.min(1.35,.65*state.scale)),x:mod(state.x-step/2,step),y:mod(state.y-step/2,step)}
+}
 function paintCamera(){
  if(!cameraActive())return;
+ const grid=cameraGridState(camera,view);
+ for(const key of ['step','dot','x','y'])cameraScroll.style.setProperty('--camera-grid-'+key,grid[key]+'px');
  cameraWorld.style.transform='translate('+camera.x+'px,'+camera.y+'px) scale('+camera.scale+')';
  updateCameraControls();updateMiniMapSoon()
 }
