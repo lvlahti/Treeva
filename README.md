@@ -1,7 +1,11 @@
 # Treeva
 
 <p align="center">
-  <img src="assets/treeva-logo.svg" alt="Treeva logo" width="360">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/treeva-logo-header.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/treeva-logo-light.png">
+    <img src="assets/treeva-logo-light.png" alt="Treeva logo" width="200">
+  </picture>
 </p>
 
 <p align="center">
