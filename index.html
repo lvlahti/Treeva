@@ -1321,7 +1321,11 @@ function buildAltScene(nodes,mode,rtl,collapsed,searching,measure,projectLabel,m
    if(ids.length===1){const i=ids[0],e=entries[i],gap=Math.min(3,w*.1,h*.1),a=x+gap,b=y+gap,c=Math.max(0,w-gap*2),d=Math.max(0,h-gap*2);
     if(c<1||d<1){hidden+=e.total;return}
     tiles.push({i,x:a,y:b,w:c,h:d});
-    if(e.kids.length&&c>=28&&d>=38){const hh=Math.min(treemapExpandedLabels?44:25,d*(treemapExpandedLabels?.58:.42));card(i,a+1,b+1,Math.max(1,c-2),hh);split(e.kids,a+1,b+hh+2,Math.max(0,c-2),Math.max(0,d-hh-3))}
+    if(e.kids.length&&c>=28&&d>=38){
+     const verticalHeader=c<110&&d>c*1.6&&c>=72;
+     if(verticalHeader){const strip=Math.min(44,Math.max(36,c*.42));card(i,a+1,b+1,strip,Math.max(1,d-2));split(e.kids,a+strip+2,b+1,Math.max(0,c-strip-3),Math.max(0,d-2))}
+     else{const hh=Math.min(treemapExpandedLabels?44:34,d*(treemapExpandedLabels?.58:.5));card(i,a+1,b+1,Math.max(1,c-2),hh);split(e.kids,a+1,b+hh+2,Math.max(0,c-2),Math.max(0,d-hh-3))}
+    }
     else{card(i,a+1,b+1,Math.max(1,c-2),Math.max(1,d-2));if(e.kids.length)hidden+=e.total-1}
     return
    }
