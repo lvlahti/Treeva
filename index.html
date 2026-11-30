@@ -772,6 +772,22 @@ body.dark .camera-lock[aria-pressed=true]{color:var(--ink)}
 .alt-node.alt-treemap.alt-vertical{flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:3px 1px}
 .alt-node.alt-treemap.alt-vertical .node-icon{width:16px;height:16px}
 .alt-node.alt-treemap.alt-vertical .alt-name{writing-mode:vertical-rl;text-orientation:mixed;display:block;flex:none;max-width:none;max-height:calc(100% - 22px);white-space:normal;-webkit-line-clamp:unset;line-clamp:unset;text-align:center}
+
+/* Measured, shared Treemap labels. Rotate complete words, not individual Persian letters. */
+.alt-node.alt-treemap,.alt-node.alt-treemap.alt-vertical{display:block;padding:0;min-width:0;min-height:0;border:1px solid color-mix(in srgb,var(--tile-color) 45%,var(--border));background:color-mix(in srgb,var(--tile-color) 19%,var(--paper))}
+.alt-scene.treemap-colorized .alt-tile{background:color-mix(in srgb,var(--tile-color) 13%,var(--paper));border-color:color-mix(in srgb,var(--tile-color) 70%,var(--border))}
+.alt-scene.treemap-colorized .alt-node.alt-treemap{background:color-mix(in srgb,var(--tile-color) 30%,var(--paper))}
+.alt-node.alt-treemap.alt-tiny{background:var(--tile-color)}
+.alt-node.alt-treemap .tm-content{position:absolute;display:flex;align-items:center;justify-content:center;gap:3px;transform-origin:center;overflow:hidden;padding:0 2px}
+.alt-node.alt-treemap .tm-content .node-icon{width:16px;height:16px;flex:none}
+.alt-node.alt-treemap .tm-content svg{width:15px;height:15px}
+.alt-node.alt-treemap .tm-lines{display:flex;flex-direction:column;justify-content:center;min-width:0;flex:0 1 auto;max-width:100%;font-size:12px;line-height:14px;overflow:hidden;text-align:center}
+.alt-node.alt-treemap .tm-lines span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;unicode-bidi:isolate}
+.alt-node.alt-treemap .alt-fold{width:15px;height:16px;font-size:12px}
+.alt-node.alt-treemap>.node-meta{display:none}
+.alt-node.alt-treemap.match{outline:2px solid var(--searchborder);outline-offset:-2px}
+body.view-only .alt-node.alt-treemap.selected{background:color-mix(in srgb,var(--tile-color) 19%,var(--paper))}
+body.view-only .treemap-colorized .alt-node.alt-treemap.selected{background:color-mix(in srgb,var(--tile-color) 30%,var(--paper))}
 </style></head>
 <body>
 <header><h1 id="printTitle" class="print-title"></h1><div class="wrap"><div class="brand"><div class="brand-icon" id="brandIcon"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACCCAMAAACehrEaAAAAYFBMVEUAAAAkmZDw7u0Ugnvy8vIOe3UGeHgqlpDm5eQylI5Fr6Xq6OddqKUOo6GrsLAA//99fX2n19b//7n/sLBEopyNybYNo2Egg30RfHZ8yLOPubYrhH184OCIqqv//38A/wDK1K1oAAAAIHRSTlMA/fj8C/0Dnl9s/5wcDwUBAhEDA10RBLSoD/lvCVECAcIzdmcAAAfxSURBVHja7ZsLd9sqDIBRINjM2M67W7e7/f9/eXm/bPBjJc05q87apYGEL0KAkBSEtsiIEGdCfjIvtwF9mgieBqbCZMOn8FDSAMZH7OUo/4AG0U8B6oV+BEEIpKnw5xCNiIMePwU6ilnrnw/EEYMJjCEURPQ0zkhNICqAZmikGQkd8ezHeD6QFLHW+Pk+nO9nIff7Xf+ciV6bTwHS5n10IuZtZjqbWz2iAOgYgJQFwxuvReSBjpvkjdDXAqq2JzggZzTzMp22yjZkPve3WCAvx3NNIPOhv63nAahk1hLIzsIGmqcAwRacZwBtgJFyrw0Em3CkhkhVILwNp/6UwTacmkDYKghgGxCpCQQbcQB+VNUQ3sxTEWifgirakHJw4IWApPO8Q+7/EtAenpo2hF8NaBcPDPWOjhcD+rkTqNqU3XYDVTnL+B4gsQowruTk/0J8O4+4X9eLZ9HZgN4SDxYzVikEQke+lQfr0FG9+Adv8mNnWljNcJ8MC9/YjKD39/dmroENdcOPY+bd28PhQHJqrSsnOhVOJdCZ9jNNnxLCvhoNEfQi8gW0JJcvoBcCOpFVooDWyd/xrH25BBo++D3nX0rabo0InsOqjl2L0O4UpJmKj5b9tjag7lBD2p1EBLWHOrLPtIVm1cch92FJNDr5fblexFgX9euq5GL+v15Vv4EQqfRul4r0edBu2YdWfc7dZqQtiJABrdhb1u9D+/dQDbTB2laNYvbQykAbjo7naKgmUOB8LgGNtvNjWByFPkQ38UM3AkUOMC0Dhc47LY9Cp/eB1Rrq2U0Ku7EFDVF0742IrsVRBA9f2TXVzzm4B+LvJaBTFCx6Q4VRaBwTQOuBdPGLy4QDdFmgXqc7Xd5VDpMZRZaMBBl9wO9rgbh45TEq6BA6iimC1QJxHYiAPwe2QscoRBHniNHhHC2jUsguyS5//2/e1aOmUMYXy4DomntjiEseACddaQnIZL9dRUfABwz9mQDJ2L4qR7HBhkb+a9g5WLEQ1z+pgiMr0DTZgF+YBtdE+BgCBpEnARTVxpg0/tGUhMiug5+1QJVHT+UUBlwskQJQqZDDvlQBFQtAcBCFAUORrcXITJrXUC7Ug38aw9ZAx3wuBuO3FCjfFZP5SbMpTAzZpDMzwTk9ZVG+PO0aBBZBVa4V+p7ndwELBPkc7y0A8ung2Q8eAmH/MWf7loEKg0yACungFKjAswBUyjmzGAgK6eAASJllKbOeB8ILOecAaCnbmQBBKZNd1FAxpRoDFdPBEyDYA4QXEmIxULFrCLSUhywBwQJQ74HwM4DwBiBYDwR7gZZeGQLBeiC8GwiqAC0mRj8ECDZoaDfQrQbQiGAn0IqMITdA4jqwGmhFli3na47D0iCuiJQvjuK8ruXPmU1gnZYmInA2x6FZO8iSbTb5WlkxE7cmKyzxowpdhZ9Mo4tQoeutnDJcf9NeSj5+TMps5DQraSbXXo9nhCZeO6f5vhVr5L/kS15DyImcZoWcvpRjUz6Vcm07pf34rM3fSfcF9C8AEaJSX7mmYMMY9bmceALqWes6jKeHOIzH1UYtR7hcLlc3PiFX9yilGUiuKZvJmDz0i9xihMt++sbEZIdnmol/O9skvAueuhjqCfHLxJnFQyb+Fo8eyVBOL2FGSCa4WpPfJuqZc2tnWaa8SZJTt01EdlUhaojr9JTPL6+OjQToG11ZKJ1erj1A4k4OC6TPkt8nmXYi3sRkopQkieHOh+QJmjbJr1nq4X5Zb9PF9WW1JXOVc+py2yQ+8sSU49E7OR1DlzF8ErLbpkEG/ONKPRedb9CPJvkOISQh6xQo1YbUz3RNdtZ05hbFDzs8uGujRySQfqlR3NBoHigdo8sk8qUi0EC62RqGk4n422taj3pwQ7Og2BDbmscCUKIOqaFDsBLboCzAo3aiyZn2QexIel6ECfdhJkZdyrkyHMY5Z43RW/R12RjI1BG4UYifsE4TW3vqgr5tkJzX7+VVNPpvN2PMZQViA8zaq01hsQJQe4jGd8N0o91sOqsi27c1+5Drqu7c3qytSat9QNCJyX7IWsPHQ9y3TUMOaHBABAUlAFEFA3FqMWgTr0b0ZdZodJrN6mtyecQLQFf7nl1qU60X18NObdokLJ64fafvQwWpC+2dM6au6YwtaejipoFYoNyZ1yGSPw65h+idSffm1GgmpcVrgHRFFEFD9hTOA0n1erN2uzSh5gxJvy67ZsocENoFdOm9WVtlSQM32tJpqzVAqYb2TtnlYVQEIMNu6tHg0tr4CGZvxLAdqPMbYXI7sUY9e3FxlsOZ3xTdk2JjHMTWyDXsNqDJsren3smxTpp8jl8MZsHQOKLBVKm7TW6Hhsh0Y+qIdiHbwCNQeunE6kTWl7Ur3yqBurS29Iqks/NAbDOQP8rs1t3qXQH5ObNN+qhtyVxBgNoUAyBZOePX3yYgf9h3fuvTCvMHsWxyfqO+CZzCYgu9Kf7RUyQdRVnlcGbb9yGUrWuMPPJ4+Zn7QFhtYYLvwVOynAB2LPuMF6YLS8jcynfVgb2vzLBWrHMB1nldA0SmQEL3JFdIOuO8df5SQlHggtE5w1qesjkgQXRKvLbBO7yJ09gGl6RgdHfOy90AgnqLpX1omANSs9OFNwv0O7gyeVdRrrAhisi7FEgflNi4w1W49/qrVs1MpCj3t7uSyquakPSmqP7WvgdBk7JpruVXUgqmvkfDiWvn/wP09YSZO3h5uAAAAABJRU5ErkJggg==" alt="Treeva" width="192" height="192"></div><div><h1>Treeva</h1><div class="project-line"><span class="project-label">نام پروژه:</span><span class="project-name" id="projectName"></span><button class="project-edit" id="editProject" title="تغییر نام پروژه">ویرایش نام</button></div></div></div><div class="status" id="saveStatus">ذخیره خودکار در مرورگر</div></div></header>
@@ -899,7 +915,7 @@ function renderSelection(){
   updateViewControls();updateMiniMapSoon()
  }finally{renderLookup=null}
 }
-function select(n,e={}){if(!editMode){single(n);renderSelection();focusNode(selected);return}if(e.shiftKey&&anchor){const a=find(anchor),b=find(n.id);if(a&&b&&a.items===b.items){const i=a.items.indexOf(a.n),j=a.items.indexOf(b.n);for(const x of a.items.slice(Math.min(i,j),Math.max(i,j)+1))selection.add(x.id);selected=n.id;renderSelection();focusNode(selected);return}}
+function select(n,e={}){if(!editMode){single(n);renderSelection();focusNode(selected);return}if(e.shiftKey&&anchor){const a=find(anchor),b=find(n.id);if(a&&b&&a.items===b.items){const i=a.items.indexOf(a.n),j=a.items.indexOf(b.n);for(const x of displayNodes(a.items.slice(Math.min(i,j),Math.max(i,j)+1)))selection.add(x.id);selected=n.id;renderSelection();focusNode(selected);return}}
  if(e.ctrlKey||e.metaKey){if(selection.has(n.id)){selection.delete(n.id);selected=[...selection].at(-1)||null}else{selection.add(n.id);selected=n.id}}else{selection=new Set([n.id]);selected=n.id}anchor=n.id;renderSelection();focusNode(selected)}
 function single(n){selection=new Set(n?[n.id]:[]);selected=n?.id||null;anchor=selected}
 function topSelected(ids=[...selection]){const set=new Set(ids),out=[];function walk(a){for(const n of a){if(set.has(n.id))out.push(n.id);else walk(n.children)}}walk(tree);return out}
@@ -965,7 +981,7 @@ function wireDrag(b,n){
  b.addEventListener('dragend',()=>{dragIds=[];clearDrop();render()})
 }
 function wireRootDrop(b){if(!editMode)return b;b.classList.add('root-drop');b.dataset.rootDrop='true';b.title=t('رها کردن روی ریشه برای انتقال؛ با Shift برای کپی');b.addEventListener('dragover',e=>{if(!dragIds.length)return;e.preventDefault();e.stopPropagation();markDrop(e,b,'child')});b.addEventListener('dragleave',()=>b.classList.remove('drop-child','drop-copy'));b.addEventListener('drop',e=>{if(!dragIds.length)return;e.preventDefault();e.stopPropagation();finishDrop(e,null,'child')});return b}
-function makeTree(items,root=false){const ul=el('ul',root?'tree':'');for(const n of displayNodes(items)){const li=el('li'),isFolded=folded.has(n.id)&&!query,chosen=selection.has(n.id),row=el('div','node-row'+(n.children.length?' has-children':'')+(isFolded?' folded':'')+(chosen?' is-selected':''));const twist=iconButton(isFolded?'left':'down',isFolded?t('باز کردن'):t('بستن'),()=>{clearSearchFilter();if(isFolded)folded.delete(n.id);else folded.add(n.id);save();render()},'twisty'+(!n.children.length?' empty':''));twist.disabled=!n.children.length;twist.dataset.folded=String(isFolded);const label=el('div','node'+(root?' root-node':'')+(chosen?' selected':'')+(isMatch(n)?' match':''));label.tabIndex=0;label.setAttribute('role','button');label.setAttribute('aria-label',n.name);label.setAttribute('aria-pressed',String(chosen));label.title=n.name+(editMode?t(' · کشیدن: انتقال | Shift + کشیدن: کپی'):n.children.length?L(' · دوبار کلیک: باز/بسته کردن',' · Double-click: expand/collapse'):'');label.style.setProperty('--nodecolor',n.color===COLORS[0]?'var(--ink)':n.color);const nm=el('span','name',n.name);nm.dir='auto';label.append(iconControl(n),nm);label.onclick=e=>select(n,e);label.ondblclick=()=>editMode?rename(n):browseBranch(n);label.onkeydown=e=>{if(e.target===label&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(n,e)}};wireDrag(label,n);const actions=el('div','node-actions');actions.append(iconButton('plus',t('افزودن زیرپوشه'),()=>add(n)),iconButton('edit',t('تغییر نام'),()=>rename(n)),iconButton('trash',t('حذف پوشه'),()=>remove(n),'mini danger'));row.append(twist,label,actions);li.append(row);if(n.children.length&&!isFolded)li.append(makeTree(n.children));ul.append(li)}return ul}
+function makeTree(items,root=false){const ul=el('ul',root?'tree':'');for(const n of displayNodes(items)){const li=el('li'),isFolded=folded.has(n.id)&&!query,chosen=selection.has(n.id),row=el('div','node-row'+(n.children.length?' has-children':'')+(isFolded?' folded':'')+(chosen?' is-selected':''));const twist=iconButton(isFolded?'left':'down',isFolded?t('باز کردن'):t('بستن'),()=>{clearSearchFilter();if(isFolded)folded.delete(n.id);else folded.add(n.id);save();render()},'twisty'+(!n.children.length?' empty':''));twist.disabled=!n.children.length;twist.dataset.folded=String(isFolded);const label=el('div','node'+(root?' root-node':'')+(chosen?' selected':'')+(isMatch(n)?' match':''));label.tabIndex=0;label.setAttribute('role','button');label.setAttribute('aria-label',n.name);label.setAttribute('aria-pressed',String(chosen));label.title=n.name+(editMode?t(' · کشیدن: انتقال | Shift + کشیدن: کپی'):n.children.length?L(' · دوبار کلیک: باز/بسته کردن',' · Double-click: expand/collapse'):'');label.style.setProperty('--nodecolor',n.color===COLORS[0]?'var(--ink)':n.color);const nm=el('span','name',n.name);nm.dir='auto';label.append(iconControl(n),nm);label.onclick=e=>select(n,e);label.ondblclick=()=>editMode?rename(n):browseBranch(n);label.onkeydown=e=>{if(e.target===label&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(n,e)}};wireDrag(label,n);const actions=el('div','node-actions');actions.append(iconButton('plus',t('افزودن زیرپوشه'),()=>add(n)),iconButton('edit',t('تغییر نام'),()=>rename(n)),iconButton('trash',t('حذف پوشه'),()=>remove(n),'mini danger'));row.append(twist,label,actions);li.append(row);if(displayNodes(n.children).length&&!isFolded)li.append(makeTree(n.children));ul.append(li)}return ul}
 function renderTree(stat=all()){const canvas=$('treeCanvas');canvas.replaceChildren();const head=el('div','depths');const depth=Math.max(stat.max,1);for(let i=0;i<depth;i++){const d=el('div','depth',layerLabel(i));head.append(layerMenu(i===0?wireRootDrop(d):d,i));}canvas.append(head);canvas.classList.toggle('matches',!!query);if(displayNodes(tree).length)canvas.append(makeTree(tree,true));else canvas.append(el('div','empty-state',folderOnly?L('هیچ پوشه‌ای برای نمایش نیست.','No folders to show.'):t('هنوز پوشه‌ای وجود ندارد. با «پوشه اصلی جدید» شروع کنید.')))}
 function renderColumns(){const board=$('columns');board.replaceChildren();const f=find(selected),chain=f?[...f.anc,f.n]:[];let items=tree,parent=null;for(let i=0;i<=chain.length;i++){const col=el('div','folder-column'),head=el('div','column-title'),title=el('div');title.style.minWidth='0';const level=el('span','',layerLabel(i));title.append(layerMenu(i===0?wireRootDrop(level):level,i),el('strong','',parent?parent.name:t('پوشه‌های اصلی')));const pp=parent;head.append(title,iconButton('plus',t('افزودن در این ستون'),()=>add(pp)));col.append(head);if(!displayNodes(items).length)col.append(el('div','empty-state',t('با + پوشه اضافه کنید.')));for(const n of displayNodes(items)){const r=el('div','column-item'+(selection.has(n.id)||chain[i]?.id===n.id?' selected':''));const b=el('div','choose');b.tabIndex=0;b.setAttribute('role','button');b.setAttribute('aria-label',n.name);const nm=el('span','name',n.name);nm.dir='auto';b.append(iconControl(n),nm);b.title=n.name+(editMode?t(' · کشیدن: انتقال | Shift + کشیدن: کپی'):'');b.onclick=e=>select(n,e);b.onkeydown=e=>{if(e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(n,e)}};if(isMatch(n))b.style.background='var(--searchhit)';wireDrag(b,n);r.append(b,iconButton('plus',t('زیرپوشه جدید'),()=>add(n)),iconButton('edit',t('تغییر نام'),()=>rename(n)),iconButton('trash',t('حذف'),()=>remove(n),'mini danger'));col.append(r)}board.append(col);if(i<chain.length){parent=chain[i];items=parent.children}}}
 function reorder(dir){const ids=topSelected(),set=new Set(ids);if(ids.some(protectedBranch))return lockedNotice();if(!ids.length)return;const lists=[...new Set(ids.map(x=>find(x).items))];const possible=lists.some(a=>a.some((n,i)=>set.has(n.id)&&a[i+dir]&&!set.has(a[i+dir].id)&&!protectedBranch(a[i+dir].id)));if(!possible)return;change(()=>{for(const a of lists){const indices=dir<0?[...a.keys()]:[...a.keys()].reverse();for(const i of indices){const j=i+dir;if(set.has(a[i].id)&&a[j]&&!set.has(a[j].id)&&!protectedBranch(a[j].id))[a[i],a[j]]=[a[j],a[i]]}}})}
@@ -996,7 +1012,7 @@ function filename(){return projectName.replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-')
 function download(data,name,type){const url=URL.createObjectURL(new Blob([data],{type}));const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('export').onclick=()=>{sync();download(JSON.stringify({version:3,title:projectName,tree,layerNames,folded:$p().folded},null,2),filename()+'.json','application/json;charset=utf-8')};$('backupAll').onclick=()=>{sync();download(JSON.stringify({version:3,projects,active},null,2),'tree-projects-backup.json','application/json;charset=utf-8')};$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>20*1024*1024)throw Error(t('حجم فایل بیش از ۲۰ مگابایت است.'));const data=JSON.parse(await f.text());const incoming=Array.isArray(data?.projects)?data.projects.map(loadProject):[loadProject(data)];if(!incoming.length)throw Error(t('پروژه‌ای در فایل وجود ندارد.'));ask(t('ورود ساختار'),fa(incoming.length)+t(' پروژه به فهرست اضافه می‌شود؛ پروژه‌های قبلی حفظ می‌شوند.'),null,()=>{projects.push(...incoming);switchProject(incoming[0].id)})}catch(err){toast('خطا: '+err.message)}};
 // Presentation exports respect actual collapsed state, not transient search or column selection.
-function visibleTree(items=tree){return items.map(n=>({...n,kind:comparisonKind(n),children:folded.has(n.id)?[]:visibleTree(n.children)}))}
+function visibleTree(items=tree){return displayNodes(items).map(n=>({...n,kind:comparisonKind(n),children:folded.has(n.id)?[]:visibleTree(n.children)}))}
 // Physical mirroring for text trees. Preserve each name's own bidi order.
 function exportTextTree(nodes,{rtl=false,folderSlash=false,collapsed=null}={}){
  const rows=[];
@@ -1056,7 +1072,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(!$('exportMenu').h
  const modifier=(e.ctrlKey||e.metaKey)&&!e.altKey;
  const physical={KeyC:'c',KeyV:'v',KeyZ:'z',KeyY:'y',KeyA:'a'};
  const key=physical[e.code]||e.key.toLowerCase();
- if(e.target.tagName==='SELECT')return;if(!editMode&&e.key!=='Escape')return;if((e.key==='ArrowUp'||e.key==='ArrowDown')&&selection.size&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey&&$('picker').hidden&&$('exportMenu').hidden&&$('importMenu').hidden){e.preventDefault();reorder(e.key==='ArrowUp'?-1:1);return}if(e.key==='Escape'){if(workspace.classList.contains('view-fullscreen')&&!document.fullscreenElement){leaveFullscreen();return}closePicker();single(null);render();return}if(e.key==='Delete'&&selection.size){e.preventDefault();removeSelection();return}if(modifier){switch(key){case 'z':e.preventDefault();restore(e.shiftKey?future:past,e.shiftKey?past:future);break;case 'y':e.preventDefault();restore(future,past);break;case 'c':if(selection.size){e.preventDefault();if(e.repeat)break;window.getSelection()?.removeAllRanges();copy()}break;case 'v':if(clipboard.length){e.preventDefault();if(e.repeat)break;window.getSelection()?.removeAllRanges();paste()}break;case 'a':if(e.target.closest('.scroll')){e.preventDefault();const f=find(selected);const a=f?f.items:tree;selection=new Set(a.map(n=>n.id));selected=a.at(-1)?.id||null;render()}break}}});
+ if(e.target.tagName==='SELECT')return;if(!editMode&&e.key!=='Escape')return;if((e.key==='ArrowUp'||e.key==='ArrowDown')&&selection.size&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey&&$('picker').hidden&&$('exportMenu').hidden&&$('importMenu').hidden){e.preventDefault();reorder(e.key==='ArrowUp'?-1:1);return}if(e.key==='Escape'){if(workspace.classList.contains('view-fullscreen')&&!document.fullscreenElement){leaveFullscreen();return}closePicker();single(null);render();return}if(e.key==='Delete'&&selection.size){e.preventDefault();removeSelection();return}if(modifier){switch(key){case 'z':e.preventDefault();restore(e.shiftKey?future:past,e.shiftKey?past:future);break;case 'y':e.preventDefault();restore(future,past);break;case 'c':if(selection.size){e.preventDefault();if(e.repeat)break;window.getSelection()?.removeAllRanges();copy()}break;case 'v':if(clipboard.length){e.preventDefault();if(e.repeat)break;window.getSelection()?.removeAllRanges();paste()}break;case 'a':if(e.target.closest('.scroll')){e.preventDefault();const f=find(selected);const a=f?f.items:tree;selection=new Set(displayNodes(a).map(n=>n.id));selected=[...selection].at(-1)||null;render()}break}}});
 function clearSearchFilter(){clearTimeout(treeSearchTimer);query='';$('search').value=''}
 function collapseLevel(level){
  clearSearchFilter();
@@ -1117,7 +1133,7 @@ function validLayerNames(value){const out={};if(value&&typeof value==='object')f
 function layerLabel(level){return layerNames[level]||(level===0?t('ریشه'):t('لایه ')+fa(level))}
 function renameLevel(level){ask(L('نام لایه','Level name'),L('نام اختصاصی این لایه را وارد کنید؛ برای بازگشت به نام پیش‌فرض، نام را پاک کنید.','Enter a custom label; clear it to restore the default.'),layerNames[level]||'',v=>change(()=>{if(v)layerNames[level]=v;else delete layerNames[level]}));$('modalInput').required=false;const original=$('modalForm').onsubmit;$('modalForm').onsubmit=e=>{e.preventDefault();const v=$('modalInput').value.trim();const fn=modalAction;$('modal').close();modalAction=null;fn?.(v)};$('modal').addEventListener('close',()=>{$('modalForm').onsubmit=original},{once:true})}
 function nodesAtLevel(level){const out=[];function walk(a,d){if(d===level){out.push(...a);return}for(const n of a)walk(n.children,d+1)}walk(tree,0);return out}
-function selectNodes(nodes){selection=new Set(nodes.map(n=>n.id));selected=nodes.at(-1)?.id||null;anchor=selected;render();focusNode(selected)}
+function selectNodes(nodes){nodes=displayNodes(nodes);selection=new Set(nodes.map(n=>n.id));selected=nodes.at(-1)?.id||null;anchor=selected;render();focusNode(selected)}
 function selectLevel(level){selectNodes(nodesAtLevel(level));toast(L(fa(selection.size)+' گره انتخاب شد.',fa(selection.size)+' nodes selected.'))}
 function descendants(n){return n.children.flatMap(x=>[x,...descendants(x)])}
 function hasLock(a){return a.some(n=>n.locked||hasLock(n.children))}
@@ -1144,7 +1160,7 @@ extraDialog.querySelector('.extra-cancel').onclick=()=>extraDialog.close();extra
 function editNote(n){textDialog(L('توضیحات گره','Node notes')+' · '+n.name,L('این توضیحات همراه پروژه و شاخه ذخیره می‌شوند.','Notes are stored with the project and branch.'),n.note||'',4000,v=>{if(protectedNode(n.id))return lockedNotice();change(()=>n.note=v.trim());},!editMode||protectedNode(n.id))}
 function bulkAdd(){if(!editMode)return;const parents=[...selection].map(x=>find(x)?.n).filter(Boolean),targets=parents.length?parents:[null];if(parents.some(n=>protectedNode(n.id)))return lockedNotice();const names=v=>v.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);textDialog(L('افزودن گروهی','Bulk add'),L('در هر خط یک نام بنویسید. پوشه‌ها در تمام مقصدهای انتخاب‌شده ساخته می‌شوند.','Enter one name per line. Folders are added to every selected destination.'),'',50000,v=>{const a=names(v);if(!a.length||a.some(s=>s.length>150)||all().count+a.length*targets.length>10000){toast(L('نام‌ها یا تعداد گره‌ها معتبر نیست.','Invalid names or node count.'));return false}change(()=>{for(const parent of targets){(parent?parent.children:tree).push(...a.map(x=>node(x)));if(parent)folded.delete(parent.id)}});toast(L(fa(a.length*targets.length)+' پوشه اضافه شد.',fa(a.length*targets.length)+' folders added.'))},false,v=>L(fa(names(v).length)+' نام × '+fa(targets.length)+' مقصد',fa(names(v).length)+' names × '+fa(targets.length)+' destinations'))}
 // Right click on blank canvas/root also provides bulk creation and sorting at root.
-$('scroll').addEventListener('contextmenu',e=>{if(e.defaultPrevented||e.target.closest('[data-node-id]'))return;e.preventDefault();single(null);render();context.replaceChildren(el('div','context-title',layerLabel(0)));for(const [label,fn] of [[L('افزودن پوشه اصلی','Add root'),()=>add(null)],[L('افزودن گروهی','Bulk add'),bulkAdd],[L('چسباندن در ریشه','Paste at root'),()=>paste([])],[L('مرتب‌سازی ریشه','Sort roots A–Z'),()=>{if(hasLock(tree))return lockedNotice();change(()=>tree.sort((a,b)=>a.name.localeCompare(b.name,language,{numeric:true}))) }]]){const b=el('button','',label);b.onclick=()=>{closeContext();fn()};context.append(b)}context.hidden=false;context.style.left=Math.max(8,Math.min(e.clientX,innerWidth-context.offsetWidth-8))+'px';context.style.top=Math.max(8,Math.min(e.clientY,innerHeight-context.offsetHeight-8))+'px'});
+$('scroll').addEventListener('contextmenu',e=>{if(!editMode||e.defaultPrevented||e.target.closest('[data-node-id]'))return;e.preventDefault();single(null);render();context.replaceChildren(el('div','context-title',layerLabel(0)));for(const [label,fn] of [[L('افزودن پوشه اصلی','Add root'),()=>add(null)],[L('افزودن گروهی','Bulk add'),bulkAdd],[L('چسباندن در ریشه','Paste at root'),()=>paste([])],[L('مرتب‌سازی ریشه','Sort roots A–Z'),()=>{if(hasLock(tree))return lockedNotice();change(()=>tree.sort((a,b)=>a.name.localeCompare(b.name,language,{numeric:true}))) }]]){const b=el('button','',label);b.onclick=()=>{closeContext();fn()};context.append(b)}context.hidden=false;context.style.left=Math.max(8,Math.min(e.clientX,innerWidth-context.offsetWidth-8))+'px';context.style.top=Math.max(8,Math.min(e.clientY,innerHeight-context.offsetHeight-8))+'px'});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!context.hidden){closeContext();e.preventDefault();e.stopImmediatePropagation();return}if($('compareDialog').open)return;if(extraDialog.open){e.stopImmediatePropagation();return}if(e.defaultPrevented||e.isComposing||e.target.closest?.('input,textarea,select,[contenteditable]')||$('modal').open||$('helpDialog').open||$('replaceDialog').open)return;if(!editMode)return;const mod=(e.ctrlKey||e.metaKey)&&!e.altKey;let fn=null;if(mod&&e.code==='KeyX')fn=cut;if(mod&&e.code==='KeyD')fn=duplicateBranches;if(mod&&e.code==='KeyB')fn=bulkAdd;if(e.key==='F2'&&selection.size===1)fn=()=>rename(find(selected)?.n);if(fn){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat){closeContext();fn()}}},true);
 // Directory import: native picker preserves empty folders; the webkitdirectory fallback lists files only.
 const directoryInput=el('input');directoryInput.type='file';directoryInput.multiple=true;directoryInput.setAttribute('webkitdirectory','');directoryInput.hidden=true;document.body.append(directoryInput);
@@ -1256,13 +1272,13 @@ $('compareClose').onclick=()=>$('compareDialog').close();for(const id of ['compa
 $('compareRun').onclick=()=>{sync();const a=projects.find(p=>p.id===$('compareBase').value),b=projects.find(p=>p.id===$('compareTarget').value);if(!a||!b||a.id===b.id){cmpClear();$('compareResults').replaceChildren(el('div','empty-state',L('دو پروژه متفاوت انتخاب کنید.','Choose two different projects.')));return}cmpState={...compareTreeData(a.tree,b.tree,$('compareRoot').checked,$('compareMeta').checked),before:a.title,after:b.title,root:$('compareRoot').checked,meta:$('compareMeta').checked};cmpFilter()};
 $('compareSearch').oninput=cmpFilter;$('compareFilter').onchange=cmpFilter;$('comparePrev').onclick=()=>{if(cmpPage>0){cmpPage--;cmpPaint()}};$('compareNext').onclick=()=>{if((cmpPage+1)*cmpSize<cmpFiltered.length){cmpPage++;cmpPaint()}};
 $('compareReport').onclick=()=>{if(!cmpState)return;const {before,after,rows,counts,root,meta}=cmpState;const content=['# '+L('گزارش مقایسه','Comparison report'),'',L('مبنا: ','Base: ')+markdownHeading(before),L('مقصد: ','Target: ')+markdownHeading(after),'',L('نادیده گرفتن ریشه: ','Ignore root: ')+String(root),L('مقایسه مشخصات: ','Compare metadata: ')+String(meta),'',...Object.keys(counts).map(k=>'- '+cmpLabel(k)+': '+counts[k]),'',markdownCode(rows.filter(r=>r.status!=='same').map(r=>cmpLabel(r.status)+'  '+r.path.replace(/[\r\n]+/g,' ')).join('\n'))].join('\n');download(content,'treeva-comparison.md','text/markdown;charset=utf-8')};
-$('exportMarkdown').onclick=()=>download('# '+markdownHeading(heading())+'\n\n'+markdownCode(markdownTree(tree,folded)),filename()+'.md','text/markdown;charset=utf-8');
+$('exportMarkdown').onclick=()=>download('# '+markdownHeading(heading())+'\n\n'+markdownCode(markdownTree(visibleTree())),filename()+'.md','text/markdown;charset=utf-8');
 const localeBeforeCompare=applyLocale;applyLocale=function(){localeBeforeCompare();$('compareProjects').textContent=L('⇄ مقایسه پروژه‌ها','⇄ Compare projects');$('exportMarkdown').textContent=L('Markdown · ساختار متنی','Markdown · Tree structure')};
 HELP_SECTIONS.push(['#287d80','مقایسه و Markdown','Compare & Markdown',[['','مقایسه پروژه‌ها','دو پروژه را براساس مسیر کامل مقایسه کنید. نام ریشه تکی قابل چشم‌پوشی است. محتوای فایل‌ها بررسی نمی‌شود.','Compare projects','Compare full paths; optionally ignore single roots. File contents are not compared.'],['','خروجی Markdown','درخت قابل مشاهده و گزارش تفاوت‌ها را به فایل MD تبدیل کنید.','Markdown export','Export the visible tree or the differences report as MD.']]]);
 
 
 // Deterministic, offline geometry. Coordinates are physical; RTL mirrors the scene.
-function buildAltScene(nodes,mode,rtl,collapsed,searching,measure,projectLabel,match=null){
+function buildAltScene(nodes,mode,rtl,collapsed,searching,measure,projectLabel,match=null,editing=false){
  const entries=[],roots=[],tiles=[],edges=[],cards=[];
  let allowed=null,omitted=0;
  if(mode==='org'||mode==='graph'){
@@ -1280,7 +1296,7 @@ function buildAltScene(nodes,mode,rtl,collapsed,searching,measure,projectLabel,m
   const result=[];
   for(const n of displayNodes(items)){
    if(allowed&&!allowed.has(n.id))continue;
-   const i=entries.length,e={n,parent,depth,kids:[],leaves:1,total:1,weight:1+(treemapExpandedLabels?Math.min(4,measure(n.name)/65):0),colorIndex:(parent<0?result.length:entries[parent].colorIndex+result.length+1)%TREEMAP_DEPTH_COLORS.length};entries.push(e);result.push(i);
+   const i=entries.length,e={n,parent,depth,kids:[],leaves:1,total:1,weight:1+(mode==='treemap'&&treemapExpandedLabels?Math.min(15,measure(n.name)/55):0),colorIndex:(parent<0?result.length:entries[parent].colorIndex+result.length*3+1)%TREEMAP_DEPTH_COLORS.length};entries.push(e);result.push(i);
    if(n.children.length&&(!collapsed.has(n.id)||searching))e.kids=collect(n.children,i,depth+1);
    if(e.kids.length){e.leaves=e.kids.reduce((a,j)=>a+entries[j].leaves,0);e.total=1+e.kids.reduce((a,j)=>a+entries[j].total,0);e.weight+=e.kids.reduce((a,j)=>a+entries[j].weight,0)}
   }return result;
@@ -1315,24 +1331,28 @@ function buildAltScene(nodes,mode,rtl,collapsed,searching,measure,projectLabel,m
   const pad=20,row=29,indent=23,w=Math.max(155,Math.min(480,maxLabel+65));width=Math.max(620,pad*2+maxDepth*indent+w);height=Math.max(180,pad*2+entries.length*row);
   const byIndex=[];for(let i=0;i<entries.length;i++){const e=entries[i];byIndex[i]=card(i,pad+e.depth*indent,pad+i*row,w,25);if(e.parent>=0)connect(byIndex[e.parent],byIndex[i],'compact')}
  }else if(mode==='treemap'){
-  const count=entries.length; width=Math.min(4800,Math.max(780,Math.ceil(Math.sqrt(Math.max(1,count)*3300)*1.45*(treemapExpandedLabels?1.22:1))));height=Math.min(3500,Math.max(440,Math.ceil(width/1.65*(treemapExpandedLabels?1.12:1))));
+  const count=entries.length,base=Math.max(780,Math.min(4800,Math.ceil(Math.sqrt(Math.max(1,count)*3300)*1.45)));
+  width=treemapExpandedLabels?Math.min(12000,Math.max(base*1.35,Math.sqrt(entries.reduce((v,e)=>v+Math.max(1,measure(e.n.name))*105,0))*1.4)):base;
+  height=Math.max(440,Math.min(treemapExpandedLabels?9000:3500,Math.ceil(width/1.65)));
   function split(ids,x,y,w,h){
    if(!ids.length)return;
    if(ids.length===1){const i=ids[0],e=entries[i],gap=Math.min(3,w*.1,h*.1),a=x+gap,b=y+gap,c=Math.max(0,w-gap*2),d=Math.max(0,h-gap*2);
     if(c<1||d<1){hidden+=e.total;return}
     tiles.push({i,x:a,y:b,w:c,h:d});
-    if(e.kids.length&&c>=28&&d>=38){
-     const verticalHeader=c<110&&d>c*1.6&&c>=72;
-     if(verticalHeader){const strip=Math.min(44,Math.max(36,c*.42));card(i,a+1,b+1,strip,Math.max(1,d-2));split(e.kids,a+strip+2,b+1,Math.max(0,c-strip-3),Math.max(0,d-2))}
-     else{const hh=Math.min(treemapExpandedLabels?44:34,d*(treemapExpandedLabels?.58:.5));card(i,a+1,b+1,Math.max(1,c-2),hh);split(e.kids,a+1,b+hh+2,Math.max(0,c-2),Math.max(0,d-hh-3))}
-    }
+    if(e.kids.length&&c>=45&&c<105&&d>Math.max(65,c*1.5)){const ww=Math.min(treemapExpandedLabels?42:32,c*.45);card(i,a+1,b+1,ww,Math.max(1,d-2));split(e.kids,a+ww+2,b+1,Math.max(0,c-ww-3),Math.max(0,d-2))}
+    else if(e.kids.length&&c>=28&&d>=40){const hh=Math.min(treemapExpandedLabels?40:32,d*.42);card(i,a+1,b+1,Math.max(1,c-2),hh);split(e.kids,a+1,b+hh+2,Math.max(0,c-2),Math.max(0,d-hh-3))}
     else{card(i,a+1,b+1,Math.max(1,c-2),Math.max(1,d-2));if(e.kids.length)hidden+=e.total-1}
     return
    }
    const total=ids.reduce((a,i)=>a+entries[i].weight,0);let sum=0,cut=0;while(cut<ids.length-1&&(cut===0||sum+entries[ids[cut]].weight<=total/2)){sum+=entries[ids[cut++]].weight}const f=sum/total;
    if(w>=h){split(ids.slice(0,cut),x,y,w*f,h);split(ids.slice(cut),x+w*f,y,w*(1-f),h)}else{split(ids.slice(0,cut),x,y,w,h*f);split(ids.slice(cut),x,y+h*f,w,h*(1-f))}
   }
-  split(roots,12,12,width-24,height-24);
+  for(let pass=0;pass<(treemapExpandedLabels?5:1);pass++){
+   cards.length=tiles.length=0;hidden=omitted;split(roots,12,12,width-24,height-24);
+   for(const c of cards)c.labelLayout=tmLabelLayout(c,entries[c.i].n.name,measure,displayNodes(entries[c.i].n.children).length>0,editing);
+   if(!treemapExpandedLabels||(!hidden&&cards.every(c=>!c.labelLayout.truncated))||width>=12000||height>=9000)break;
+   if(pass<4){width=Math.min(12000,width*1.5);height=Math.min(9000,height*1.5)}
+  }
  }
  if(rtl){for(const c of cards)c.x=width-c.x-c.w;for(const tile of tiles)tile.x=width-tile.x-tile.w}
  return {mode,width,height,cards,tiles,edges,entries,rtl,hidden};
@@ -1374,7 +1394,7 @@ $('resetBranchView').onclick=()=>{altFocusId=null;render();if(cameraActive())fit
 function centerAlternate(){const sc=$('scroll'),dx=Math.max(0,sc.scrollWidth-sc.clientWidth);sc.scrollLeft=(effectiveDirection()==='rtl'?-1:1)*dx/2;sc.scrollTop=view==='graph'?Math.max(0,(sc.scrollHeight-sc.clientHeight)/2):0}
 function fitAlternate(initial=false){if(cameraActive()){fitCamera();return}if(!altScene||!isAltView(view))return;const sc=$('scroll');const fit=Math.min(initial?1:1.8,(sc.clientWidth-35)/altScene.width,(sc.clientHeight-55)/altScene.height);if(Number.isFinite(fit)&&fit>0)setZoom(fit);centerAlternate()}
 $('fitAltView').onclick=()=>cameraActive()?fitCamera():fitAlternate(false);
-function getAltScene(forExport=false){const focus=altFocusId&&find(altFocusId)?.n;if(!focus||(folderOnly&&comparisonKind(focus)!=='folder'))altFocusId=null;const ctx=document.createElement('canvas').getContext('2d');ctx.font='12px IRANSans,Vazirmatn,Tahoma,Arial,sans-serif';return buildAltScene(altFocusId?[find(altFocusId).n]:tree,view,effectiveDirection()==='rtl',folded,!forExport&&!!query,s=>ctx.measureText(s).width,projectName,isMatch)}
+function getAltScene(forExport=false){const focus=altFocusId&&find(altFocusId)?.n;if(!focus||(folderOnly&&comparisonKind(focus)!=='folder'))altFocusId=null;const ctx=document.createElement('canvas').getContext('2d');ctx.font='12px IRANSans,Vazirmatn,Tahoma,Arial,sans-serif';return buildAltScene(altFocusId?[find(altFocusId).n]:tree,view,effectiveDirection()==='rtl',folded,!forExport&&!!query,s=>ctx.measureText(s).width,projectName,isMatch,!forExport&&editMode)}
 function renderAlternate(){
  const canvas=$('altCanvas');canvas.replaceChildren();altScene=getAltScene();const a=altScene;
  if(!a.entries.length){canvas.append(el('div','empty-state',L('هنوز گره‌ای وجود ندارد.','No nodes yet.')));return}
@@ -1389,7 +1409,7 @@ function renderAlternate(){
   const entry=a.entries[c.i],n=entry.n,tiny=c.w<35||c.h<17,vertical=view==='treemap'&&c.w<100&&c.h>Math.max(58,c.w*1.6),small=view==='treemap'&&treemapExpandedLabels?(c.w<48||c.h<22):(c.w<90||c.h<22),showLabel=!tiny&&(!small||vertical||(view==='treemap'&&treemapExpandedLabels&&c.w>=48&&c.h>=32));
   const b=el('div','alt-node alt-'+view+(tiny?' alt-tiny':'')+(vertical?' alt-vertical':'')+(view==='treemap'&&treemapExpandedLabels?' alt-label-expanded':'')+(selection.has(n.id)?' selected':'')+(isMatch(n)?' match':''));
   b.dir=a.rtl?'rtl':'ltr';rectStyle(b,c);b.style.setProperty('--tile-color',altNodeColor(entry,a.mode));b.tabIndex=0;b.setAttribute('role','button');b.setAttribute('aria-label',n.name);b.setAttribute('aria-pressed',String(selection.has(n.id)));b.title=n.name;
-  if(!tiny){b.append(iconControl(n));if(showLabel){const label=el('span','alt-name',n.name);label.dir='auto';b.append(label);if(n.children.length&&!vertical){const fold=el('button','alt-fold',folded.has(n.id)&&!query?'+':'−');fold.type='button';fold.title=L('باز و بسته کردن شاخه','Toggle branch');fold.setAttribute('aria-label',fold.title);fold.draggable=false;fold.addEventListener('pointerdown',e=>e.stopPropagation());fold.onclick=e=>{e.stopPropagation();const wasFolded=folded.has(n.id)&&!query;clearSearchFilter();if(wasFolded)folded.delete(n.id);else folded.add(n.id);save();render()};b.append(fold)}}}
+  if(view==='treemap'){renderTmLabel(b,c,n,a.rtl)}else if(!tiny){b.append(iconControl(n));if(showLabel){const label=el('span','alt-name',n.name);label.dir='auto';b.append(label);if(n.children.length&&!vertical){const fold=el('button','alt-fold',folded.has(n.id)&&!query?'+':'−');fold.type='button';fold.title=L('باز و بسته کردن شاخه','Toggle branch');fold.setAttribute('aria-label',fold.title);fold.draggable=false;fold.addEventListener('pointerdown',e=>e.stopPropagation());fold.onclick=e=>{e.stopPropagation();const wasFolded=folded.has(n.id)&&!query;clearSearchFilter();if(wasFolded)folded.delete(n.id);else folded.add(n.id);save();render()};b.append(fold)}}}
   b.onclick=e=>select(n,e);b.ondblclick=e=>{e.preventDefault();if(editMode)rename(n);else browseBranch(n)};b.onkeydown=e=>{if(e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(n,e)}};
   wireDrag(b,n);scene.append(b)
  }
@@ -1402,6 +1422,7 @@ function altSvgMarkup(a,title=heading()){
  result.push('<path d="'+a.edges.map(e=>altEdgePath(e,a.rtl)).join(' ')+'" fill="none" stroke="#b9c6d2" stroke-width="1.3"/>');
  for(const t of a.tiles){const entry=a.entries[t.i],color=altNodeColor(entry,a.mode);result.push('<rect x="'+t.x+'" y="'+t.y+'" width="'+t.w+'" height="'+t.h+'" rx="4" fill="'+color+'" fill-opacity=".13" stroke="'+color+'" stroke-opacity=".5"/>')}
  for(let idx=0;idx<a.cards.length;idx++){const c=a.cards[idx],entry=c.i<0?null:a.entries[c.i],n=entry?.n||null,col=entry?altNodeColor(entry,a.mode):'#168A80',tiny=c.w<35||c.h<17,small=c.w<90||c.h<22;
+  if(a.mode==='treemap'){result.push(tmSvgCard(c,n,col,a.rtl,idx));continue}
   result.push('<rect x="'+c.x+'" y="'+c.y+'" width="'+c.w+'" height="'+c.h+'" rx="'+Math.min(c.h/2, a.mode==='graph'?15:5)+'" fill="'+(tiny?col:'#fff')+'" stroke="'+col+'" stroke-opacity=".85"/>');
   if(tiny)continue;
   const name=n?n.name:c.label,iconX=a.rtl?c.x+c.w-23:c.x+7,txtX=n?(a.rtl?c.x+c.w-28:c.x+28):c.x+c.w/2,clip='altclip'+idx;
@@ -1416,7 +1437,7 @@ function altSvgMarkup(a,title=heading()){
 const baseSvgExport=$('exportSvg').onclick,basePngExport=$('exportPng').onclick;
 $('exportSvg').onclick=()=>{if(!isAltView(view))return baseSvgExport();const a=getAltScene(true);download(altSvgMarkup(a),filename()+'.svg','image/svg+xml;charset=utf-8')};
 $('exportPng').onclick=async()=>{if(!isAltView(view))return basePngExport();try{
- const a=structuredClone(getAltScene(true)),exportTitle=heading(),exportName=filename(),exportView=viewName(a.mode);if(document.fonts)await document.fonts.ready;const w=a.width+36,h=a.height+76,scale=Math.min(2,8192/w,8192/h,Math.sqrt(32000000/(w*h)));if(scale<.35){toast(L('نما برای PNG بیش از حد بزرگ است؛ روی یک شاخه تمرکز کنید یا SVG بگیرید.','View too large for PNG; focus a branch or export SVG.'));return}
+ const a=structuredClone(getAltScene(true)),exportTitle=heading(),exportName=filename(),exportView=viewName(a.mode);if(a.mode==='treemap'){await exportTmPng(a,exportTitle,exportName);return}if(document.fonts)await document.fonts.ready;const w=a.width+36,h=a.height+76,scale=Math.min(2,8192/w,8192/h,Math.sqrt(32000000/(w*h)));if(scale<.35){toast(L('نما برای PNG بیش از حد بزرگ است؛ روی یک شاخه تمرکز کنید یا SVG بگیرید.','View too large for PNG; focus a branch or export SVG.'));return}
  const c=el('canvas');c.width=Math.ceil(w*scale);c.height=Math.ceil(h*scale);const ctx=c.getContext('2d');ctx.scale(scale,scale);ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.fillStyle='#172b42';ctx.font='bold 18px IRANSans,Vazirmatn,Tahoma,Arial,sans-serif';ctx.textAlign='center';ctx.direction=altTextDir(exportTitle);ctx.fillText(exportTitle,w/2,27);ctx.font='11px IRANSans,Vazirmatn,Tahoma,Arial,sans-serif';ctx.fillStyle='#61758b';ctx.direction=altTextDir(exportView);ctx.fillText(exportView,w/2,45);ctx.translate(18,58);
  ctx.strokeStyle='#b9c6d2';ctx.lineWidth=1.3;for(const edge of a.edges)ctx.stroke(new Path2D(altEdgePath(edge,a.rtl)));
  for(const t of a.tiles){const col=altNodeColor(a.entries[t.i],a.mode);ctx.fillStyle=col+'22';ctx.fillRect(t.x,t.y,t.w,t.h);ctx.strokeStyle=col+'88';ctx.strokeRect(t.x,t.y,t.w,t.h)}
@@ -1584,6 +1605,50 @@ function toggleEditMode(){
 }
 $('editModeToggle').onclick=toggleEditMode;$('fsEditModeToggle').onclick=toggleEditMode;
 HELP_SECTIONS.push(['#287d80','حالت فقط نمایش','View-only mode',[['','مداد کنار نما','مداد را خاموش کنید تا ابزارهای تغییر ساختار و کشیدن گره‌ها غیرفعال شوند. زوم، حرکت بوم، جستجو و خروجی باقی می‌مانند. در نماهای درختی و نموداری با دوبار کلیک روی شاخه آن را باز یا بسته کنید.','Edit toggle','Turn the pencil off to hide editing controls and disable node dragging. Zoom, pan, search and export remain available. Double-click a branch to expand or collapse it in tree and diagram views.']]]);
+
+
+function tmLabelLayout(c,name,measure,branch=false,editing=false){
+ const vertical=c.w<105&&c.h>Math.max(45,c.w*1.45),w=vertical?c.h:c.w,h=vertical?c.w:c.h;
+ const tiny=w<12||h<12,icon=!tiny&&w>=42&&h>=18,fold=!tiny&&editing&&branch&&w>=78&&h>=19;
+ const available=Math.max(0,w-8-(icon?19:0)-(fold?18:0)),maxLines=h>=31?2:1,lines=[];let rest=name.replace(/[\r\n]+/g,' ');
+ if(!tiny&&available>=8){
+  for(let line=0;line<maxLines&&rest.length;line++){
+   if(measure(rest)<=available){lines.push(rest);rest='';break}
+   const arr=Array.from(rest);let lo=0,hi=arr.length;while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(measure(arr.slice(0,mid).join(''))<=available)lo=mid;else hi=mid-1}
+   if(line===maxLines-1){while(lo>0&&measure(arr.slice(0,lo).join('')+'…')>available)lo--;if(measure('…')<=available)lines.push(arr.slice(0,lo).join('')+'…');break}
+   if(!lo)break;const piece=arr.slice(0,lo).join(''),space=piece.lastIndexOf(' ');const cut=space>piece.length*.45?Array.from(piece.slice(0,space)).length:lo;lines.push(arr.slice(0,cut).join('').trimEnd());rest=arr.slice(cut).join('').trimStart()
+  }
+ }
+ return {vertical,w,h,icon,fold,lines,truncated:!!rest};
+}
+
+function renderTmLabel(b,c,n,rtl){
+ const l=c.labelLayout;if(!l)return;
+ const content=el('div','tm-content');content.dir=rtl?'rtl':'ltr';
+ Object.assign(content.style,{width:Math.max(0,l.w-2)+'px',height:Math.max(0,l.h-2)+'px',left:(c.w-l.w)/2+'px',top:(c.h-l.h)/2+'px',transform:l.vertical?'rotate(-90deg)':'none'});
+ if(l.icon)content.append(iconControl(n));
+ if(l.lines.length){const labels=el('span','tm-lines');labels.dir='auto';for(const line of l.lines)labels.append(el('span','',line));content.append(labels)}
+ if(l.fold){const f=el('button','alt-fold',folded.has(n.id)&&!query?'+':'−');f.type='button';f.title=L('باز و بسته کردن شاخه','Toggle branch');f.setAttribute('aria-label',f.title);f.draggable=false;f.addEventListener('pointerdown',e=>e.stopPropagation());f.onclick=e=>{e.stopPropagation();const was=folded.has(n.id)&&!query;clearSearchFilter();if(was)folded.delete(n.id);else folded.add(n.id);save();render()};content.append(f)}
+ b.append(content)
+}
+function tmSvgCard(c,n,col,rtl,idx){
+ const l=c.labelLayout,clip='tmclip'+idx,opacity=treemapColorized?.30:.19;
+ let out='<rect x="'+c.x+'" y="'+c.y+'" width="'+c.w+'" height="'+c.h+'" rx="4" fill="white"/><rect x="'+c.x+'" y="'+c.y+'" width="'+c.w+'" height="'+c.h+'" rx="4" fill="'+col+'" fill-opacity="'+opacity+'" stroke="'+col+'" stroke-opacity=".8"/>';
+ if(!l)return out;
+ out+='<clipPath id="'+clip+'"><rect x="'+c.x+'" y="'+c.y+'" width="'+c.w+'" height="'+c.h+'"/></clipPath><g clip-path="url(#'+clip+')"><g transform="translate('+(c.x+c.w/2)+' '+(c.y+c.h/2)+')'+(l.vertical?' rotate(-90)':'')+'">';
+ const textX=l.icon?(rtl?-9:9):0;
+ if(l.icon)out+=nodeSvg(n).replace('<svg ','<svg x="'+(rtl?l.w/2-20:-l.w/2+4)+'" y="-8" width="16" height="16" color="'+n.color+'" ');
+ for(let i=0;i<l.lines.length;i++)out+='<text x="'+textX+'" y="'+((i-(l.lines.length-1)/2)*14+4)+'" text-anchor="middle" direction="'+altTextDir(n.name)+'" style="unicode-bidi:embed" font-size="12">'+xml(l.lines[i])+'</text>';
+ return out+'</g></g>'
+}
+async function exportTmPng(a,title,name){
+ const markup=altSvgMarkup(a,title),w=a.width+36,h=a.height+76,scale=Math.min(2,8192/w,8192/h,Math.sqrt(32000000/(w*h)));
+ if(scale<.35){toast(L('نقشه برای PNG بزرگ است؛ SVG بگیرید یا روی شاخه تمرکز کنید.','Treemap is too large for PNG; export SVG or focus a branch.'));return}
+ if(document.fonts)await document.fonts.ready;
+ const url=URL.createObjectURL(new Blob([markup],{type:'image/svg+xml;charset=utf-8'}));
+ try{const im=new Image();im.src=url;await im.decode();const canvas=el('canvas');canvas.width=Math.ceil(w*scale);canvas.height=Math.ceil(h*scale);canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));if(!blob)throw Error('PNG encoding failed');download(blob,name+'.png','image/png')}finally{URL.revokeObjectURL(url)}
+}
+HELP_SECTIONS.push(['#287d80','خوانایی نقشه بلوکی','Treemap readability',[['','نام‌ها','نام‌ها تا دو خط نمایش داده می‌شوند؛ در بلوک باریک متن می‌چرخد. با Aa+ اندازه بلوک‌ها افزایش می‌یابد. در نقشه بسیار بزرگ نام بعضی گره‌ها همچنان کوتاه می‌ماند؛ نام کامل با نگه داشتن موس دیده می‌شود.','Labels','Up to two lines, rotated in narrow cells. Aa+ enlarges blocks. Very large maps may still truncate; hover for the full name.'],['','فقط پوشه‌ها','فایل‌ها در نماها و خروجی‌های نمایشی پنهان می‌شوند. JSON و ZIP کامل می‌مانند.','Folders only','Hide files in views and presentation exports. JSON and ZIP retain all nodes.']]]);
 
 save();render();if(storageRecovery)toast(storageMessage());
 </script></body></html>
