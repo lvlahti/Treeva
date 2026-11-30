@@ -990,7 +990,29 @@ $('scroll').addEventListener('contextmenu',e=>{if(e.defaultPrevented||e.target.c
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!context.hidden){closeContext();e.preventDefault();e.stopImmediatePropagation();return}if(extraDialog.open){e.stopImmediatePropagation();return}if(e.defaultPrevented||e.isComposing||e.target.closest?.('input,textarea,select,[contenteditable]')||$('modal').open||$('helpDialog').open||$('replaceDialog').open)return;const mod=(e.ctrlKey||e.metaKey)&&!e.altKey;let fn=null;if(mod&&e.code==='KeyX')fn=cut;if(mod&&e.code==='KeyD')fn=duplicateBranches;if(mod&&e.code==='KeyB')fn=bulkAdd;if(e.key==='F2'&&selection.size===1)fn=()=>rename(find(selected)?.n);if(fn){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat){closeContext();fn()}}},true);
 // Directory import: native picker preserves empty folders; the webkitdirectory fallback lists files only.
 const directoryInput=el('input');directoryInput.type='file';directoryInput.multiple=true;directoryInput.setAttribute('webkitdirectory','');directoryInput.hidden=true;document.body.append(directoryInput);
-function fileNode(name){const n=node(name);n.icon='file';return n}
+// Imported files use extension-based colors from the existing editable palette.
+// Only names are inspected; no file contents are accessed.
+function importedFileColor(name){
+ const lower=String(name).toLowerCase(),ext=lower.includes('.')?lower.slice(lower.lastIndexOf('.')+1):'';
+ const groups=[
+  ['#345FCB','doc docx docm dot dotx rtf odt py pyw pyc pyi ipynb ps1 psm1 ts tsx'],
+  ['#2A9D55','xls xlsx xlsm xlsb xlt xltx csv ods tsv'],
+  ['#D65A40','pdf'],
+  ['#F08B43','ppt pptx pptm pps ppsx odp html htm xhtml java jar'],
+  ['#9B59B6','jpg jpeg png gif webp svg bmp ico tif tiff heic avif psd ai raw dng'],
+  ['#6548C7','mp4 mkv avi mov webm mpeg mpg m4v wmv flv'],
+  ['#20A5B1','mp3 wav flac ogg opus aac m4a wma aiff'],
+  ['#E6B94E','js jsx mjs cjs json yaml yml toml'],
+  ['#2995DB','css scss sass less c cpp cc cxx h hpp go rs'],
+  ['#C83754','zip rar 7z tar gz tgz bz2 xz zst iso'],
+  ['#168A80','sql db sqlite sqlite3 mdb accdb'],
+  ['#E66CA3','exe msi apk appimage deb rpm dll sys bat cmd sh bash zsh'],
+  ['#64748B','txt md log ini cfg conf env xml nfo'],
+ ];
+ for(const [color,extensions] of groups)if(extensions.split(' ').includes(ext))return color;
+ return '#64748B';
+}
+function fileNode(name){const n=node(name);n.icon='file';n.color=importedFileColor(name);return n}
 function importFolderProject(root){const p=project(root.name,[root]);ask(L('ورود پوشه واقعی','Import folder'),L(fa(all([root]).count)+' گره وارد پروژه جدید می‌شوند. محتوای فایل‌ها خوانده یا ذخیره نمی‌شود.',fa(all([root]).count)+' nodes will be imported into a new project. File contents are not read or stored.'),null,()=>{projects.push(p);switchProject(p.id)})}
 $('importFolder').onclick=async()=>{if(typeof window.showDirectoryPicker==='function'){try{const handle=await window.showDirectoryPicker({mode:'read'});let count=0;async function read(h,depth=0){if(++count>10000||depth>100||h.name.length>150)throw Error(L('ساختار بیش از حد بزرگ یا نامعتبر است.','Directory exceeds supported limits.'));if(h.kind==='file')return fileNode(h.name);const n=node(h.name);for await(const child of h.values())n.children.push(await read(child,depth+1));n.children.sort((a,b)=>a.name.localeCompare(b.name,language,{numeric:true}));return n}importFolderProject(await read(handle));return}catch(err){if(err.name==='AbortError')return;if(!['SecurityError','NotAllowedError','TypeError'].includes(err.name)){toast(err.message);return}}}directoryInput.click()};
 directoryInput.onchange=()=>{try{const files=[...directoryInput.files];if(!files.length)return;const paths=files.map(f=>f.webkitRelativePath.split('/').filter(Boolean));const root=node(paths[0][0]);let count=1;for(const path of paths){if(path.length>101||path.some(x=>x.length>150)||path[0]!==root.name)throw Error(L('مسیر نامعتبر است.','Invalid path.'));let p=root;for(let i=1;i<path.length;i++){let n=p.children.find(x=>x.name===path[i]);if(!n){if(++count>10000)throw Error(L('تعداد گره‌ها بیش از حد مجاز است.','Too many nodes.'));n=i===path.length-1?fileNode(path[i]):node(path[i]);p.children.push(n)}p=n}}importFolderProject(root)}catch(err){toast(err.message)}finally{directoryInput.value=''}};
