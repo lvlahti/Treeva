@@ -1293,10 +1293,10 @@ function buildAltScene(nodes,mode,rtl,collapsed,searching,measure,projectLabel,m
   }
  }
  function collect(items,parent=-1,depth=0){
-  const result=[];
+  const result=[],groupColor=treemapGroupColor(parent<0?null:entries[parent].n);
   for(const n of displayNodes(items)){
    if(allowed&&!allowed.has(n.id))continue;
-   const i=entries.length,e={n,parent,depth,kids:[],leaves:1,total:1,weight:1+(mode==='treemap'&&treemapExpandedLabels?Math.min(15,measure(n.name)/55):0),colorIndex:(parent<0?result.length:entries[parent].colorIndex+result.length*3+1)%TREEMAP_DEPTH_COLORS.length};entries.push(e);result.push(i);
+   const i=entries.length,e={n,parent,depth,kids:[],leaves:1,total:1,groupColor,weight:1+(mode==='treemap'&&treemapExpandedLabels?Math.min(15,measure(n.name)/55):0)};entries.push(e);result.push(i);
    if(n.children.length&&(!collapsed.has(n.id)||searching))e.kids=collect(n.children,i,depth+1);
    if(e.kids.length){e.leaves=e.kids.reduce((a,j)=>a+entries[j].leaves,0);e.total=1+e.kids.reduce((a,j)=>a+entries[j].total,0);e.weight+=e.kids.reduce((a,j)=>a+entries[j].weight,0)}
   }return result;
@@ -1366,8 +1366,19 @@ function altEdgePath(edge,rtl){
 
 let altFocusId=null,altScene=null;
 const altModes=['org','graph','compact','treemap'];
-const TREEMAP_DEPTH_COLORS=['#D29A38','#2995DB','#168A80','#9B59B6','#D65A40','#2A9D55','#64748B','#E66CA3','#83A941','#20A5B1'];
-function altNodeColor(entry,mode=view){const n=entry.n;return mode==='treemap'&&treemapColorized&&n.color===COLORS[0]?TREEMAP_DEPTH_COLORS[entry.colorIndex%TREEMAP_DEPTH_COLORS.length]:n.color}
+function treemapGroupColor(parentNode){
+ if(parentNode&&parentNode.color!==COLORS[0])return parentNode.color;
+ const key=parentNode?.id||'tree-root';
+ let hash=2166136261;
+ for(let i=0;i<key.length;i++)hash=Math.imul(hash^key.charCodeAt(i),16777619);
+ const hue=(hash>>>0)%360,saturation=68,lightness=46;
+ const chroma=(1-Math.abs(2*lightness/100-1))*saturation/100;
+ const section=hue/60,x=chroma*(1-Math.abs(section%2-1));
+ const rgb=section<1?[chroma,x,0]:section<2?[x,chroma,0]:section<3?[0,chroma,x]:section<4?[0,x,chroma]:section<5?[x,0,chroma]:[chroma,0,x];
+ const m=lightness/100-chroma/2;
+ return '#'+rgb.map(v=>Math.round((v+m)*255).toString(16).padStart(2,'0')).join('').toUpperCase();
+}
+function altNodeColor(entry,mode=view){return mode==='treemap'&&treemapColorized?entry.groupColor:entry.n.color}
 const viewNames={tree:['درختی','Tree'],columns:['ستونی','Columns'],org:['سازمانی','Organization'],graph:['گراف','Graph'],compact:['فشرده','Compact'],treemap:['نقشه بلوکی (Treemap)','Treemap']};
 function isAltView(v){return altModes.includes(v)}
 function minViewZoom(){return isAltView(view)?.05:.6}
@@ -1453,7 +1464,7 @@ function prepareAltPrint(){const a=getAltScene(true),p=$('altPrint');p.innerHTML
 HELP_SECTIONS.push(['#287d80','نماهای جدید','New views',[['','سازمانی و گراف','سازمانی از بالا به پایین و گراف به شکل شعاعی است. برای شاخه‌های بزرگ تمرکز یا بستن شاخه‌ها مفید است.','Organization & graph','Top-down organization and radial graph. Focus or collapse large branches.'],['','فشرده و نقشه بلوکی','فشرده برای مرور سریع؛ نقشه بلوکی براساس تعداد گره‌های قابل مشاهده، نه حجم فایل‌هاست. خانه‌های کوچک ممکن است خلاصه شوند.','Compact & treemap','Compact outline and a treemap weighted by visible node count, not file size. Tiny regions may be summarized.'],['','خروجی نما','PNG، SVG و چاپ از نمای جدید فعال پیروی می‌کنند. خروجی‌های داده همان ساختار اصلی را دارند.','View export','PNG, SVG and print follow the active new view. Data exports retain the original hierarchy.']]]);
 HELP_SECTIONS.push(['#b87926','نقشه بلوکی و فیلتر پوشه‌ها','Treemap & folder filter',[
 ['','فقط پوشه‌ها','این فیلتر در تمام نماها فعال می‌شود و فایل‌ها را بدون تغییر در داده‌های پروژه پنهان می‌کند.','Folders only','Filter every view to folders without changing project data.'],
-['','رنگ‌بندی بلوک‌ها','رنگ‌بندی خودکار برای گره‌های پیش‌فرض؛ رنگ‌هایی که خودتان برای گره‌ها انتخاب کرده‌اید حفظ می‌شوند.','Colorized blocks','Default nodes receive distinct palette colors; custom node colors are preserved.'],
+['','رنگ‌بندی بلوک‌ها','تمام پوشه‌های هم‌سطح زیر یک والد، یک رنگ مشترک می‌گیرند؛ رنگ سفارشی والد به زیرپوشه‌هایش منتقل می‌شود.','Colorized blocks','Sibling folders under the same parent share one color; a custom parent color is inherited by its child group.'],
 ['Aa','نمایش کامل نام‌ها','فضای نقشه و اندازه بلوک‌ها براساس طول نام‌ها تنظیم می‌شود تا متن کامل‌تری دیده شود.','Expanded labels','The treemap allocates more space to longer names so more of each label is visible.']
 ]]);
 
