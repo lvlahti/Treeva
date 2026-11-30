@@ -880,7 +880,7 @@ Object.assign(paths,{"fileText":"<path d=\"M6 3h8l4 4v14H6zM14 3v5h5\"/><path d=
 let sequence=0;function id(){return globalThis.crypto?.randomUUID?.()||('n-'+Date.now().toString(36)+'-'+(++sequence)+'-'+Math.random().toString(36).slice(2,8))}
 function node(name,children=[]){return {id:id(),name,children,color:COLORS[0],icon:'folder'}}
 function sample(){return [node(t('پروژه‌ها'),[node(t('پروژه اول'),[node(t('مستندات')),node(t('فایل‌ها'))]),node(t('پروژه دوم'))]),node(t('آرشیو'),[node(t('سال جاری')),node(t('سال‌های گذشته'))])]}
-function validate(raw,stored=false){const maxNodes=stored===true?100000:10000,maxDepth=stored===true?500:100;const arr=Array.isArray(raw)?raw:raw?.tree;if(!Array.isArray(arr))throw Error(t('ساختار درختی معتبر نیست.'));let count=0;function walk(a,depth){if(depth>maxDepth)throw Error(t('عمق درخت بیش از حد مجاز است.'));return a.map(x=>{if(++count>maxNodes||!x||typeof x.name!=='string'||!x.name.length||x.name.length>150||!Array.isArray(x.children))throw Error(t('ساختار گره‌ها معتبر نیست.'));return {...node(x.name,walk(x.children,depth+1)),color:COLORS.includes(x.color)?x.color:COLORS[0],icon:Object.hasOwn(ICONS,x.icon)?x.icon:'folder',...(['file','folder'].includes(x.kind)?{kind:x.kind}:{}),...(Number.isSafeInteger(x.sizeBytes)&&x.sizeBytes>=0?{sizeBytes:x.sizeBytes}:{}),note:typeof x.note==='string'?x.note.slice(0,4000):'',locked:x.locked===true}})}return walk(arr,0)}
+function validate(raw,stored=false){const maxNodes=stored===true?100000:10000,maxDepth=stored===true?500:100;const arr=Array.isArray(raw)?raw:raw?.tree;if(!Array.isArray(arr))throw Error(t('ساختار درختی معتبر نیست.'));let count=0;function walk(a,depth){if(depth>maxDepth)throw Error(t('عمق درخت بیش از حد مجاز است.'));return a.map(x=>{if(++count>maxNodes||!x||typeof x.name!=='string'||!x.name.length||x.name.length>150||!Array.isArray(x.children))throw Error(t('ساختار گره‌ها معتبر نیست.'));return {...node(x.name,walk(x.children,depth+1)),color:COLORS.includes(x.color)?x.color:COLORS[0],icon:Object.hasOwn(ICONS,x.icon)?x.icon:'folder',...(['file','folder'].includes(x.kind)?{kind:x.kind}:{}),...(Number.isSafeInteger(x.sizeBytes)&&x.sizeBytes>=0?{sizeBytes:x.sizeBytes}:{}),...(x.folderSummary===true?{folderSummary:true}:{}),note:typeof x.note==='string'?x.note.slice(0,4000):'',locked:x.locked===true}})}return walk(arr,0)}
 function defaultName(){return t(DEFAULT_NAME)}
 function validName(raw){return typeof raw?.title==='string'&&raw.title.trim()?raw.title.trim().slice(0,150):defaultName()}
 function project(title=defaultName(),tree=[]){return {id:id(),title,tree,folded:[],layerNames:{}}}
@@ -1214,8 +1214,45 @@ function importedFolderNode(name){const n=node(name);n.kind='folder';return n}
 let includeFolderSizes=false;
 function aggregateImportedSizes(n){if(comparisonKind(n)==='file')return Number.isFinite(n.sizeBytes)?n.sizeBytes:0;const total=n.children.reduce((sum,child)=>sum+aggregateImportedSizes(child),0);n.sizeBytes=total;return total}
 function importFolderProject(root,withSizes=false){const p=project(root.name,[root]);const count=fa(all([root]).count);ask(L('ورود پوشه واقعی','Import folder'),withSizes?L(count+' گره وارد پروژه جدید می‌شوند. فقط اندازه فایل‌ها و مجموع حجم پوشه‌ها ثبت می‌شود؛ محتوای فایل‌ها خوانده یا آپلود نمی‌شود.',count+' nodes will be imported. File sizes and aggregate folder sizes only; file contents are never read or uploaded.'):L(count+' گره وارد پروژه جدید می‌شوند. محتوای فایل‌ها خوانده یا ذخیره نمی‌شود.',count+' nodes will be imported into a new project. File contents are not read or stored.'),null,()=>{projects.push(p);switchProject(p.id)})}
-$('importFolder').onclick=async()=>{includeFolderSizes=$('includeFolderSizes').checked;if(typeof window.showDirectoryPicker==='function'){try{const handle=await window.showDirectoryPicker({mode:'read'});let count=0;async function read(h,depth=0){if(++count>10000||depth>100||h.name.length>150)throw Error(L('ساختار بیش از حد بزرگ یا نامعتبر است.','Directory exceeds supported limits.'));if(h.kind==='file'){const n=fileNode(h.name);if(includeFolderSizes){const file=await h.getFile();n.sizeBytes=file.size}return n}const n=importedFolderNode(h.name);for await(const child of h.values())n.children.push(await read(child,depth+1));n.children.sort((a,b)=>a.name.localeCompare(b.name,language,{numeric:true}));if(includeFolderSizes)n.sizeBytes=n.children.reduce((sum,child)=>sum+(Number.isFinite(child.sizeBytes)?child.sizeBytes:0),0);return n}const root=await read(handle);importFolderProject(root,includeFolderSizes);return}catch(err){if(err.name==='AbortError')return;if(!['SecurityError','NotAllowedError','TypeError'].includes(err.name)){toast(err.message);return}}}directoryInput.click()};
-directoryInput.onchange=()=>{try{const files=[...directoryInput.files];if(!files.length)return;const root=importedFolderNode(files[0].webkitRelativePath.split('/').filter(Boolean)[0]);let count=1;for(const file of files){const path=file.webkitRelativePath.split('/').filter(Boolean);if(path.length>101||path.some(x=>x.length>150)||path[0]!==root.name)throw Error(L('مسیر نامعتبر است.','Invalid path.'));let p=root;for(let i=1;i<path.length;i++){let n=p.children.find(x=>x.name===path[i]);if(!n){if(++count>10000)throw Error(L('تعداد گره‌ها بیش از حد مجاز است.','Too many nodes.'));n=i===path.length-1?fileNode(path[i]):importedFolderNode(path[i]);p.children.push(n)}if(i===path.length-1&&includeFolderSizes)n.sizeBytes=file.size;p=n}}if(includeFolderSizes)aggregateImportedSizes(root);importFolderProject(root,includeFolderSizes)}catch(err){toast(err.message)}finally{directoryInput.value=''}};
+// Retry oversized imports without file nodes, retaining aggregate folder sizes.
+function folderLimitError(){const e=Error(L('ساختار پوشه‌ها بیش از حد بزرگ یا نامعتبر است.','Folder structure exceeds supported limits.'));e.name='TreeImportLimit';return e}
+async function scanDirectory(handle,foldersOnly,withSizes){
+ let count=0;
+ async function read(h,depth=0){
+  if(h.kind==='file'&&foldersOnly)return (await h.getFile()).size;
+  if(++count>10000||depth>100||h.name.length>150)throw folderLimitError();
+  if(h.kind==='file'){const n=fileNode(h.name);if(withSizes)n.sizeBytes=(await h.getFile()).size;return n}
+  const n=importedFolderNode(h.name);let total=0;
+  for await(const child of h.values()){const result=await read(child,depth+1);if(typeof result==='number')total+=result;else{n.children.push(result);total+=result.sizeBytes||0}}
+  n.children.sort((a,b)=>a.name.localeCompare(b.name,language,{numeric:true}));
+  if(withSizes||foldersOnly)n.sizeBytes=total;
+  if(foldersOnly)n.folderSummary=true;
+  return n
+ }
+ return read(handle)
+}
+function scanDirectoryFiles(files,foldersOnly,withSizes){
+ const root=importedFolderNode(files[0].webkitRelativePath.split('/').filter(Boolean)[0]);let count=1;
+ if(!root.name||root.name.length>150)throw folderLimitError();
+ const maps=new WeakMap();if(foldersOnly){root.folderSummary=true;root.sizeBytes=0}
+ for(const file of files){
+  const path=file.webkitRelativePath.split('/').filter(Boolean),stop=foldersOnly?path.length-1:path.length;
+  if(path.length<2||path[0]!==root.name)throw Error(L('مسیر نامعتبر است.','Invalid path.'));
+  if(stop>101||path.slice(0,stop).some(x=>x.length>150))throw folderLimitError();
+  let p=root;if(foldersOnly)p.sizeBytes+=file.size;
+  for(let i=1;i<stop;i++){
+   let map=maps.get(p);if(!map){map=new Map();maps.set(p,map)}
+   let n=map.get(path[i]);if(!n){if(++count>10000)throw folderLimitError();n=i===path.length-1?fileNode(path[i]):importedFolderNode(path[i]);map.set(path[i],n);p.children.push(n);if(foldersOnly){n.folderSummary=true;n.sizeBytes=0}}
+   if(foldersOnly)n.sizeBytes+=file.size;else if(i===path.length-1&&withSizes)n.sizeBytes=file.size;
+   p=n
+  }
+ }
+ if(withSizes&&!foldersOnly)aggregateImportedSizes(root);
+ return root
+}
+function importScannedFolder(root,withSizes,foldersOnly){if(foldersOnly)toast(L('محدودیت ساختار: فقط پوشه‌ها با حجم کامل وارد می‌شوند.','Structure limit reached: importing folders only with total sizes.'));importFolderProject(root,withSizes||foldersOnly)}
+$('importFolder').onclick=async()=>{includeFolderSizes=$('includeFolderSizes').checked;const withSizes=includeFolderSizes;if(typeof window.showDirectoryPicker==='function'){try{const handle=await window.showDirectoryPicker({mode:'read'});let root,foldersOnly=false;try{root=await scanDirectory(handle,false,withSizes)}catch(err){if(err.name!=='TreeImportLimit')throw err;foldersOnly=true;root=await scanDirectory(handle,true,true)}importScannedFolder(root,withSizes,foldersOnly);return}catch(err){if(err.name==='AbortError')return;if(!['SecurityError','NotAllowedError','TypeError'].includes(err.name)){toast(err.message);return}}}directoryInput.click()};
+directoryInput.onchange=()=>{try{const files=[...directoryInput.files];if(!files.length)return;let root,foldersOnly=false;try{root=scanDirectoryFiles(files,false,includeFolderSizes)}catch(err){if(err.name!=='TreeImportLimit')throw err;foldersOnly=true;root=scanDirectoryFiles(files,true,true)}importScannedFolder(root,includeFolderSizes,foldersOnly)}catch(err){toast(err.message)}finally{directoryInput.value=''}};
 // ZIP contains the complete structure, including folded branches. File icons are empty placeholders.
 function safeZipName(name){let s=name.replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').replace(/[. ]+$/g,'');if(!s||s==='.'||s==='..')s='_';if(/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(s))s='_'+s;return s}
 function exportFolderZip(){const files=Object.create(null);function walk(a,prefix){const used=new Set();for(const n of a){let base=safeZipName(n.name),name=base,k=2;while(used.has(name.toLowerCase()))name=base+' ('+k+++')';used.add(name.toLowerCase());const folder=comparisonKind(n)==='folder',path=prefix+name+(folder?'/':'');files[path]='';if(folder)walk(n.children,path)}}walk(tree,'');if(!Object.keys(files).length)return toast(L('ساختار خالی است.','The tree is empty.'));download(zip(files),filename()+'.zip','application/zip')}
@@ -1240,10 +1277,10 @@ HELP_SECTIONS.push(['#287d80','ابزارهای پیشرفته','Advanced tools'
 
 
 function comparisonKind(n){return n.children.length||n.kind==='folder'?'folder':(n.kind==='file'||FILE_ICONS.has(n.icon))?'file':'folder'}
-function nodeSizeBytes(n){const own=Number.isSafeInteger(n?.sizeBytes)&&n.sizeBytes>=0?n.sizeBytes:null;if(comparisonKind(n)==='file')return own;if(!n.children?.length)return 0;let total=0,complete=true;for(const child of n.children){const value=nodeSizeBytes(child);if(value===null)complete=false;else total+=value}return complete?total:null}
+function nodeSizeBytes(n){const own=Number.isSafeInteger(n?.sizeBytes)&&n.sizeBytes>=0?n.sizeBytes:null;if(comparisonKind(n)==='file'||n.folderSummary===true)return own;if(!n.children?.length)return 0;let total=0,complete=true;for(const child of n.children){const value=nodeSizeBytes(child);if(value===null)complete=false;else total+=value}return complete?total:null}
 function hasVolumeData(items=tree){for(const n of items){if(comparisonKind(n)==='file'&&Number.isSafeInteger(n.sizeBytes)&&n.sizeBytes>=0)return true;if(hasVolumeData(n.children||[]))return true}return false}
 function formatBytes(bytes){if(!Number.isFinite(bytes)||bytes<0)return L('نامشخص','Unknown');const units=['B','KB','MB','GB','TB','PB'];let value=bytes,index=0;while(value>=1024&&index<units.length-1){value/=1024;index++}return fa(index===0?Math.round(value):Number(value.toFixed(value>=100?0:value>=10?1:2)))+' '+units[index]}
-function buildVolumeSizeIndex(items=tree){const index=new Map();function visit(n){const own=Number.isSafeInteger(n.sizeBytes)&&n.sizeBytes>=0?n.sizeBytes:null;if(comparisonKind(n)==='file'){index.set(n.id,own);return own}if(!n.children?.length){index.set(n.id,0);return 0}let total=0,complete=true;for(const child of n.children){const value=visit(child);if(value===null)complete=false;else total+=value}const bytes=complete?total:null;index.set(n.id,bytes);return bytes}for(const n of items)visit(n);return index}
+function buildVolumeSizeIndex(items=tree){const index=new Map();function visit(n){const own=Number.isSafeInteger(n.sizeBytes)&&n.sizeBytes>=0?n.sizeBytes:null;if(comparisonKind(n)==='file'||n.folderSummary===true){index.set(n.id,own);if(n.folderSummary===true)for(const child of n.children||[])visit(child);return own}if(!n.children?.length){index.set(n.id,0);return 0}let total=0,complete=true;for(const child of n.children){const value=visit(child);if(value===null)complete=false;else total+=value}const bytes=complete?total:null;index.set(n.id,bytes);return bytes}for(const n of items)visit(n);return index}
 function volumeSizeOf(n){return volumeSizeIndex.has(n.id)?volumeSizeIndex.get(n.id):nodeSizeBytes(n)}
 function volumeNodeTooltip(n){const found=find(n.id),path=found?[...found.anc,n].map(x=>x.name).join(' / '):n.name,bytes=volumeSizeOf(n);return [n.name,L('مسیر: ','Path: ')+path,L('نوع: ','Type: ')+(comparisonKind(n)==='file'?L('فایل','File'):L('پوشه','Folder')),L('حجم: ','Size: ')+(bytes===null?L('نامشخص','Unknown'):formatBytes(bytes))].join('\n')}
 function volumeExtensionOf(name){const lower=String(name||'').toLowerCase(),dot=lower.lastIndexOf('.');return dot>0&&dot<lower.length-1?lower.slice(dot):''}
