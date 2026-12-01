@@ -1253,28 +1253,36 @@ function aggregateImportedSizes(n){if(comparisonKind(n)==='file')return Number.i
 function importFolderProject(root,withSizes=false){const p=project(root.name,[root]);const stats=all([root]);if(stats.count>3000){const fold=list=>{for(const n of list){if(n.children.length)p.folded.push(n.id);fold(n.children)}};fold(p.tree)}const count=fa(stats.count);ask(L('ورود پوشه واقعی','Import folder'),withSizes?L(count+' گره وارد پروژه جدید می‌شوند. فقط اندازه فایل‌ها و مجموع حجم پوشه‌ها ثبت می‌شود؛ محتوای فایل‌ها خوانده یا آپلود نمی‌شود.',count+' nodes will be imported. File sizes and aggregate folder sizes only; file contents are never read or uploaded.'):L(count+' گره وارد پروژه جدید می‌شوند. محتوای فایل‌ها خوانده یا ذخیره نمی‌شود.',count+' nodes will be imported into a new project. File contents are not read or stored.'),null,()=>{projects.push(p);switchProject(p.id)})}
 // Retry oversized imports without file nodes, retaining aggregate folder sizes.
 function folderLimitError(){const e=Error(L('ساختار پوشه‌ها بیش از حد بزرگ یا نامعتبر است.','Folder structure exceeds supported limits.'));e.name='TreeImportLimit';return e}
+// Discover directory entries once, then process known work with real progress.
 async function scanDirectory(handle,foldersOnly,withSizes){
- let count=0,processed=0;
- async function read(h,depth=0){
-  if(++processed%250===0)await busyYield();
-  if(h.kind==='file'&&foldersOnly)return (await h.getFile()).size;
-  if(++count>(foldersOnly?30000:20000)||depth>150||h.name.length>150)throw folderLimitError();
-  if(h.kind==='file'){const n=fileNode(h.name);if(withSizes)n.sizeBytes=(await h.getFile()).size;return n}
-  const n=importedFolderNode(h.name);let total=0;
-  for await(const child of h.values()){const result=await read(child,depth+1);if(typeof result==='number')total+=result;else{n.children.push(result);total+=result.sizeBytes||0}}
-  n.children.sort((a,b)=>a.name.localeCompare(b.name,language,{numeric:true}));
-  if(withSizes||foldersOnly)n.sizeBytes=total;
-  if(foldersOnly)n.folderSummary=true;
-  return n
+ let folders=0,files=0,seen=0,done=0,doneFolders=0;
+ busyLabel(L('در حال شناسایی پوشه‌ها…','Discovering folders…'));
+ async function discover(h,depth=0){
+  if(h.kind==='file'){files++;if(!foldersOnly&&(files+folders>20000||depth>150||h.name.length>150))throw folderLimitError();return {h}}
+  if(++folders>(foldersOnly?30000:20000)||(!foldersOnly&&files+folders>20000)||depth>150||h.name.length>150)throw folderLimitError();
+  const entry={h,children:[]};
+  for await(const child of h.values()){entry.children.push(await discover(child,depth+1));if(++seen%250===0){busyLabel(L('در حال شناسایی: ','Discovering: ')+fa(folders)+L(' پوشه',' folders'));await busyYield()}}
+  return entry
  }
- return read(handle)
+ const root=await discover(handle),total=folders+files;
+ const label=()=>L('در حال اسکن پوشه‌ها…','Scanning folders…')+' '+fa(Math.floor(done*100/Math.max(1,total)))+'% · '+fa(doneFolders)+' / '+fa(folders)+L(' پوشه',' folders');
+ busyLabel(label());await busyYield();
+ async function read(entry){
+  const h=entry.h;let result;
+  if(h.kind==='file'){if(foldersOnly)result=(await h.getFile()).size;else{result=fileNode(h.name);if(withSizes)result.sizeBytes=(await h.getFile()).size}}
+  else{const n=importedFolderNode(h.name);let totalBytes=0;for(const child of entry.children){const value=await read(child);if(typeof value==='number')totalBytes+=value;else{n.children.push(value);totalBytes+=value.sizeBytes||0}}n.children.sort((a,b)=>a.name.localeCompare(b.name,language,{numeric:true}));if(withSizes||foldersOnly)n.sizeBytes=totalBytes;if(foldersOnly)n.folderSummary=true;doneFolders++;result=n}
+  done++;if(done%50===0||done===total){busyLabel(label());await busyYield()}return result
+ }
+ return read(root)
 }
 async function scanDirectoryFiles(files,foldersOnly,withSizes){
  const root=importedFolderNode(files[0].webkitRelativePath.split('/').filter(Boolean)[0]);let count=1;
  if(!root.name||root.name.length>150)throw folderLimitError();
  const maps=new WeakMap();if(foldersOnly){root.folderSummary=true;root.sizeBytes=0}
- let processed=0;for(const file of files){
-  if(++processed%500===0)await busyYield();
+ let processed=0;
+ const label=()=>L('در حال اسکن فایل‌ها و پوشه‌ها…','Scanning files and folders…')+' '+fa(Math.floor(processed*100/files.length))+'% · '+fa(processed)+' / '+fa(files.length)+L(' فایل',' files');
+ busyLabel(label());await busyYield();
+ for(const file of files){
   const path=file.webkitRelativePath.split('/').filter(Boolean),stop=foldersOnly?path.length-1:path.length;
   if(path.length<2||path[0]!==root.name)throw Error(L('مسیر نامعتبر است.','Invalid path.'));
   if(stop>151||path.slice(0,stop).some(x=>x.length>150))throw folderLimitError();
@@ -1285,9 +1293,10 @@ async function scanDirectoryFiles(files,foldersOnly,withSizes){
    if(foldersOnly)n.sizeBytes+=file.size;else if(i===path.length-1&&withSizes)n.sizeBytes=file.size;
    p=n
   }
+  if(++processed%100===0){busyLabel(label());await busyYield()}
  }
  if(withSizes&&!foldersOnly)aggregateImportedSizes(root);
- return root
+ busyLabel(label());await busyYield();return root
 }
 function importScannedFolder(root,withSizes,foldersOnly){if(typeof busyDialog!=='undefined'&&busyDialog.open)busyDialog.close();if(foldersOnly)toast(L('محدودیت ساختار: فقط پوشه‌ها با حجم کامل وارد می‌شوند.','Structure limit reached: importing folders only with total sizes.'));importFolderProject(root,withSizes||foldersOnly)}
 $('importFolder').onclick=async()=>{includeFolderSizes=$('includeFolderSizes').checked;const withSizes=includeFolderSizes;if(typeof window.showDirectoryPicker==='function'){try{const handle=await window.showDirectoryPicker({mode:'read'});let root,foldersOnly=false;await withBusy(L('در حال اسکن پوشه…','Scanning folder…'),async()=>{try{root=await scanDirectory(handle,false,withSizes)}catch(err){if(err.name!=='TreeImportLimit')throw err;foldersOnly=true;busyLabel(L('محاسبه حجم پوشه‌ها…','Calculating folder sizes…'));root=await scanDirectory(handle,true,true)}});importScannedFolder(root,withSizes,foldersOnly);return}catch(err){if(err.name==='AbortError')return;if(!['SecurityError','NotAllowedError','TypeError'].includes(err.name)){toast(err.message);return}}}directoryInput.click()};
